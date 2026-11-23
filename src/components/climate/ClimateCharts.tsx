@@ -56,7 +56,7 @@ const FLOORS: FloorConfig[] = [
       {
         id: "bedroom",
         label: "Bedroom",
-        tempEntityId: "bedroom_temperature",
+        tempEntityId: "bedroom_bedroom_temperature",
         humidityEntityId: "bedroom_humidity",
         color: "#0891b2",
       },

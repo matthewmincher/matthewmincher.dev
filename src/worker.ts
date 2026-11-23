@@ -14,6 +14,12 @@ const CACHE_TTL_SECONDS = 120;
 const INFLUXDB_URL = "https://eu-central-1-1.aws.cloud2.influxdata.com";
 const INFLUXDB_BUCKET = "home-climate";
 
+// Home Assistant entities that were renamed: old ID -> current ID.
+// History recorded under the old ID is merged into the current one.
+const ENTITY_ALIASES: Record<string, string> = {
+  bedroom_temperature: "bedroom_bedroom_temperature",
+};
+
 const RANGE_CONFIG: Record<
   string,
   { fluxRange: string; aggregate?: string; cacheTTL: number; compareRange?: string; compareStop?: string }
@@ -149,7 +155,8 @@ function parseFluxCSV(csv: string): ClimateDataPoint[] {
 
     const time = row["_time"];
     const value = parseFloat(row["_value"]);
-    const entityId = row["entity_id"];
+    const rawEntityId = row["entity_id"];
+    const entityId = ENTITY_ALIASES[rawEntityId] ?? rawEntityId;
     const measurement = row["_measurement"];
     const deviceClass =
       measurement === "°C"
