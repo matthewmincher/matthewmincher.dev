@@ -12,4 +12,10 @@ const reversed = value.split("").reverse().join("");
 const href = email ? `mailto:${email}` : tel ? `tel:${tel}` : undefined;
 ---
 
-<a href={href} class={className} style="unicode-bidi: bidi-override; direction: rtl;">{reversed}</a>
+<a
+  href={href}
+  class={className}
+  style="unicode-bidi: bidi-override; direction: rtl;"
+>
+  {reversed}
+</a>

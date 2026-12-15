@@ -88,7 +88,10 @@ interface ForecastData {
 const CONDITION_CONFIG: Record<string, { label: string; icon: string }> = {
   sunny: { label: "Sunny", icon: "meteocons:clear-day-fill" },
   "clear-night": { label: "Clear", icon: "meteocons:clear-night-fill" },
-  partlycloudy: { label: "Partly Cloudy", icon: "meteocons:partly-cloudy-day-fill" },
+  partlycloudy: {
+    label: "Partly Cloudy",
+    icon: "meteocons:partly-cloudy-day-fill",
+  },
   cloudy: { label: "Cloudy", icon: "meteocons:overcast-fill" },
   fog: { label: "Fog", icon: "meteocons:fog-fill" },
   rainy: { label: "Rainy", icon: "meteocons:rain-fill" },
@@ -96,7 +99,10 @@ const CONDITION_CONFIG: Record<string, { label: string; icon: string }> = {
   snowy: { label: "Snowy", icon: "meteocons:snow-fill" },
   "snowy-rainy": { label: "Sleet", icon: "meteocons:sleet-fill" },
   lightning: { label: "Thunderstorm", icon: "meteocons:thunderstorms-fill" },
-  "lightning-rainy": { label: "Thunderstorm", icon: "meteocons:thunderstorms-fill" },
+  "lightning-rainy": {
+    label: "Thunderstorm",
+    icon: "meteocons:thunderstorms-fill",
+  },
   hail: { label: "Hail", icon: "meteocons:hail-fill" },
   windy: { label: "Windy", icon: "meteocons:wind-fill" },
   "windy-variant": { label: "Windy", icon: "meteocons:wind-fill" },
@@ -242,22 +248,21 @@ function ChartTooltip({
   const hasPrev = compare && prevValue != null;
 
   return (
-    <div className="bg-stone-50 border border-stone-200 rounded-lg text-[13px] px-3 py-2">
+    <div className="rounded-lg border border-stone-200 bg-stone-50 px-3 py-2 text-[13px]">
       <div>
         {hasPrev && (
-          <div className="text-[11px] text-stone-500 mb-0.5">
-            Current
-          </div>
+          <div className="mb-0.5 text-[11px] text-stone-500">Current</div>
         )}
-        <div className={`text-stone-700 font-medium ${hasPrev ? "mb-2" : ""}`}>
-          <span className="text-stone-500 font-normal">
+        <div className={`font-medium text-stone-700 ${hasPrev ? "mb-2" : ""}`}>
+          <span className="font-normal text-stone-500">
             {formatTooltipTime(label)}
           </span>
           {currentValue != null && (
             <>
               {" "}
               <span className="font-semibold" style={{ color }}>
-                {Math.round(currentValue * 10) / 10}{unit}
+                {Math.round(currentValue * 10) / 10}
+                {unit}
               </span>
             </>
           )}
@@ -265,16 +270,14 @@ function ChartTooltip({
       </div>
       {hasPrev && (
         <div>
-          <div className="text-[11px] text-stone-500 mb-0.5">
-            Previous
-          </div>
+          <div className="mb-0.5 text-[11px] text-stone-500">Previous</div>
           <div>
             <span className="text-stone-500">
               {formatTooltipTime(label - RANGE_MS[range])}
-            </span>
-            {" "}
+            </span>{" "}
             <span className="font-semibold opacity-60" style={{ color }}>
-              {Math.round(prevValue! * 10) / 10}{unit}
+              {Math.round(prevValue! * 10) / 10}
+              {unit}
             </span>
           </div>
         </div>
@@ -293,10 +296,18 @@ interface RoomChartProps {
   domain: [number, number];
 }
 
-function RoomChart({ data, label, unit, color, range, compare, domain }: RoomChartProps) {
+function RoomChart({
+  data,
+  label,
+  unit,
+  color,
+  range,
+  compare,
+  domain,
+}: RoomChartProps) {
   if (data.length === 0) {
     return (
-      <div className="h-48 flex items-center justify-center text-stone-400 text-sm">
+      <div className="flex h-48 items-center justify-center text-sm text-stone-400">
         No data available
       </div>
     );
@@ -304,10 +315,16 @@ function RoomChart({ data, label, unit, color, range, compare, domain }: RoomCha
 
   return (
     <div>
-      <p className="text-sm text-stone-500 mb-2">{label}</p>
+      <p className="mb-2 text-sm text-stone-500">{label}</p>
       <ResponsiveContainer width="100%" height={200}>
-        <LineChart data={data} margin={{ top: 10, right: 4, bottom: 0, left: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="var(--color-stone-200)" />
+        <LineChart
+          data={data}
+          margin={{ top: 10, right: 4, bottom: 0, left: 0 }}
+        >
+          <CartesianGrid
+            strokeDasharray="3 3"
+            stroke="var(--color-stone-200)"
+          />
           <XAxis
             dataKey="time"
             type="number"
@@ -326,7 +343,12 @@ function RoomChart({ data, label, unit, color, range, compare, domain }: RoomCha
           />
           <Tooltip
             content={
-              <ChartTooltip unit={unit} range={range} compare={compare} color={color} />
+              <ChartTooltip
+                unit={unit}
+                range={range}
+                compare={compare}
+                color={color}
+              />
             }
           />
           <Line
@@ -368,10 +390,10 @@ interface StatCardProps {
 
 function StatCard({ label, temperature, humidity, co2, color }: StatCardProps) {
   return (
-    <div className="bg-stone-100 border border-stone-200 rounded-xl p-4">
-      <div className="flex items-center gap-2 mb-2">
+    <div className="rounded-xl border border-stone-200 bg-stone-100 p-4">
+      <div className="mb-2 flex items-center gap-2">
         <div
-          className="w-2.5 h-2.5 rounded-full"
+          className="h-2.5 w-2.5 rounded-full"
           style={{ backgroundColor: color }}
         />
         <span className="text-sm font-medium text-stone-700">{label}</span>
@@ -381,20 +403,20 @@ function StatCard({ label, temperature, humidity, co2, color }: StatCardProps) {
           <span className="text-2xl font-bold text-stone-900">
             {temperature !== null ? `${temperature}°` : "—"}
           </span>
-          <span className="text-xs text-stone-400 ml-1">C</span>
+          <span className="ml-1 text-xs text-stone-400">C</span>
         </div>
         <div>
           <span className="text-2xl font-bold text-stone-900">
             {humidity !== null ? `${humidity}%` : "—"}
           </span>
-          <span className="text-xs text-stone-400 ml-1">RH</span>
+          <span className="ml-1 text-xs text-stone-400">RH</span>
         </div>
         {co2 !== null && (
           <div>
             <span className="text-2xl font-bold text-stone-900">
               {Math.round(co2)}
             </span>
-            <span className="text-xs text-stone-400 ml-1">ppm</span>
+            <span className="ml-1 text-xs text-stone-400">ppm</span>
           </div>
         )}
       </div>
@@ -432,52 +454,61 @@ function ForecastCard({ forecast }: { forecast: ForecastData | null }) {
       : null;
 
   return (
-    <div className="bg-stone-100 border border-stone-200 rounded-xl p-4 flex items-center gap-4">
-      <div className="w-14 h-14 shrink-0 rounded-full bg-white flex items-center justify-center shadow-sm">
+    <div className="flex items-center gap-4 rounded-xl border border-stone-200 bg-stone-100 p-4">
+      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white shadow-sm">
         <Icon
           icon={config?.icon ?? "meteocons:cloudy-fill"}
-          className="w-10 h-10 saturate-160"
+          className="h-10 w-10 saturate-160"
         />
       </div>
-      <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6 min-w-0">
+      <div className="flex min-w-0 flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-6">
         <div>
           <span className="text-xs text-stone-400">Outside</span>
           <p className="text-lg font-bold text-stone-900">
             {conditionLabel ?? "—"}
           </p>
         </div>
-        <div className="flex items-baseline gap-3 sm:gap-6 min-w-0">
+        <div className="flex min-w-0 items-baseline gap-3 sm:gap-6">
           <div>
             <span className="text-xs text-stone-400">Temp</span>
-            <p className="text-base sm:text-lg font-bold text-stone-900">
+            <p className="text-base font-bold text-stone-900 sm:text-lg">
               {temp !== null ? `${temp}°C` : "—"}
             </p>
           </div>
           <div>
             <span className="text-xs text-stone-400">Humidity</span>
-            <p className="text-base sm:text-lg font-bold text-stone-900">
+            <p className="text-base font-bold text-stone-900 sm:text-lg">
               {humidity !== null ? `${humidity}%` : "—"}
             </p>
           </div>
           <div>
             <span className="text-xs text-stone-400">Wind</span>
-            <p className="text-base sm:text-lg font-bold text-stone-900 whitespace-nowrap">
+            <p className="text-base font-bold whitespace-nowrap text-stone-900 sm:text-lg">
               {wind !== null ? (
                 <>
-                  {wind} <span className="text-xs sm:text-sm font-medium text-stone-500">km/h</span>
+                  {wind}{" "}
+                  <span className="text-xs font-medium text-stone-500 sm:text-sm">
+                    km/h
+                  </span>
                 </>
-              ) : "—"}
+              ) : (
+                "—"
+              )}
             </p>
           </div>
           <div>
             <span className="text-xs text-stone-400">UV</span>
-            <p className="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-1.5">
+            <p className="flex items-center gap-1.5 text-base font-bold text-stone-900 sm:text-lg">
               {uv !== null ? (
                 <>
                   {uv}
-                  <span className={`w-2.5 h-2.5 rounded-full inline-block ${uvColorClass(uv)}`} />
+                  <span
+                    className={`inline-block h-2.5 w-2.5 rounded-full ${uvColorClass(uv)}`}
+                  />
                 </>
-              ) : "—"}
+              ) : (
+                "—"
+              )}
             </p>
           </div>
         </div>
@@ -492,7 +523,9 @@ export default function ClimateCharts() {
   const [range, setRange] = useState<Range>("24h");
   const [compare, setCompare] = useState(false);
   const [currentData, setCurrentData] = useState<ClimateDataPoint[]>([]);
-  const [previousData, setPreviousData] = useState<ClimateDataPoint[] | null>(null);
+  const [previousData, setPreviousData] = useState<ClimateDataPoint[] | null>(
+    null,
+  );
   const [latestData, setLatestData] = useState<ClimateDataPoint[]>([]);
   const [forecast, setForecast] = useState<ForecastData | null>(null);
   const [initialLoad, setInitialLoad] = useState(true);
@@ -562,7 +595,9 @@ export default function ClimateCharts() {
   );
 
   const previousDataEmpty =
-    compare && !fetchingPrevious && (!previousData || previousData.length === 0);
+    compare &&
+    !fetchingPrevious &&
+    (!previousData || previousData.length === 0);
 
   const statCards = useMemo(
     () =>
@@ -583,7 +618,7 @@ export default function ClimateCharts() {
         <ForecastCard forecast={forecast} />
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+      <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
         {statCards.map(({ room, temperature, humidity, co2 }) => (
           <StatCard
             key={room.id}
@@ -596,25 +631,27 @@ export default function ClimateCharts() {
         ))}
       </div>
 
-      <div className="flex flex-wrap items-center gap-3 mb-8">
-        <div className="flex bg-stone-100 border border-stone-200 rounded-lg p-1">
+      <div className="mb-8 flex flex-wrap items-center gap-3">
+        <div className="flex rounded-lg border border-stone-200 bg-stone-100 p-1">
           {RANGES.map((r) => (
             <button
               key={r}
               onClick={() => setRange(r)}
               disabled={fetching}
-              className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${
+              className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
                 range === r
                   ? "bg-emerald-600 text-white"
                   : "text-stone-600 hover:text-stone-900"
-              } ${fetching ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
+              } ${fetching ? "cursor-not-allowed opacity-50" : "cursor-pointer"}`}
             >
               {RANGE_LABELS[r]}
             </button>
           ))}
         </div>
 
-        <label className={`flex items-center gap-2 text-sm text-stone-600 select-none ${fetching ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}>
+        <label
+          className={`flex items-center gap-2 text-sm text-stone-600 select-none ${fetching ? "cursor-not-allowed opacity-50" : "cursor-pointer"}`}
+        >
           <input
             type="checkbox"
             checked={compare}
@@ -627,32 +664,33 @@ export default function ClimateCharts() {
       </div>
 
       {previousDataEmpty && (
-        <div className="mb-6 text-sm text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-4 py-2.5">
-          No historical data available for the previous period. Comparison data will appear as more data is collected.
+        <div className="mb-6 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-amber-700">
+          No historical data available for the previous period. Comparison data
+          will appear as more data is collected.
         </div>
       )}
 
       {initialLoad ? (
         <div className="flex items-center justify-center py-20">
-          <div className="w-6 h-6 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin" />
+          <div className="h-6 w-6 animate-spin rounded-full border-2 border-emerald-500 border-t-transparent" />
         </div>
       ) : error ? (
-        <div className="text-center py-20 text-stone-500">
+        <div className="py-20 text-center text-stone-500">
           Failed to load climate data. Please try again later.
         </div>
       ) : (
         <div className="relative">
           {fetching && (
             <div className="absolute top-0 right-0 z-10">
-              <div className="w-4 h-4 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin" />
+              <div className="h-4 w-4 animate-spin rounded-full border-2 border-emerald-500 border-t-transparent" />
             </div>
           )}
-          <div className={fetching ? "opacity-60 transition-opacity" : "transition-opacity"}>
-            <ChartContent
-              data={data}
-              range={range}
-              compare={compare}
-            />
+          <div
+            className={
+              fetching ? "opacity-60 transition-opacity" : "transition-opacity"
+            }
+          >
+            <ChartContent data={data} range={range} compare={compare} />
           </div>
         </div>
       )}
@@ -674,7 +712,8 @@ function ChartContent({
   // the axis instead of stretching its sparse data across the full width.
   const domain = useMemo<[number, number]>(() => {
     let end = -Infinity;
-    for (const p of data.current) end = Math.max(end, new Date(p.time).getTime());
+    for (const p of data.current)
+      end = Math.max(end, new Date(p.time).getTime());
     if (compare && data.previous) {
       for (const p of data.previous) {
         end = Math.max(end, new Date(p.time).getTime() + RANGE_MS[range]);
@@ -688,7 +727,7 @@ function ChartContent({
     <>
       {FLOORS.map((floor) => (
         <div key={floor.label} className="mb-10">
-          <h3 className="font-display text-lg font-bold text-stone-700 mb-4">
+          <h3 className="mb-4 font-display text-lg font-bold text-stone-700">
             {floor.label}
           </h3>
           <div className="space-y-8">
@@ -758,15 +797,15 @@ function RoomCharts({
   );
 
   return (
-    <div className="bg-white border border-stone-200 rounded-xl p-5">
-      <h4 className="font-display font-bold text-stone-800 mb-4 flex items-center gap-2">
+    <div className="rounded-xl border border-stone-200 bg-white p-5">
+      <h4 className="mb-4 flex items-center gap-2 font-display font-bold text-stone-800">
         <span
-          className="w-2.5 h-2.5 rounded-full inline-block"
+          className="inline-block h-2.5 w-2.5 rounded-full"
           style={{ backgroundColor: room.color }}
         />
         {room.label}
       </h4>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <RoomChart
           data={tempData}
           label="Temperature"

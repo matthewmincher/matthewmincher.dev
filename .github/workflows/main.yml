@@ -5,14 +5,14 @@ on:
     branches:
       - main
     paths:
-      - 'src/pages/cv.astro'
-      - 'src/pages/cv/**'
-      - 'src/data/sharedcv.*'
-      - 'src/layouts/Layout.astro'
-      - 'src/components/SubNavbar.astro'
-      - 'src/components/Obfuscate.astro'
-      - 'src/styles/**'
-      - 'scripts/build-pdf.mjs'
+      - "src/pages/cv.astro"
+      - "src/pages/cv/**"
+      - "src/data/sharedcv.*"
+      - "src/layouts/Layout.astro"
+      - "src/components/SubNavbar.astro"
+      - "src/components/Obfuscate.astro"
+      - "src/styles/**"
+      - "scripts/build-pdf.mjs"
   workflow_dispatch:
 
 permissions:

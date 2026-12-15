@@ -26,9 +26,7 @@ function parseTracks(rawTracks: any[], count: number): LastfmTrack[] {
   }));
 }
 
-export async function getRecentTracks(
-  count = 10,
-): Promise<LastfmTrack[]> {
+export async function getRecentTracks(count = 10): Promise<LastfmTrack[]> {
   const apiKey = import.meta.env.LASTFM_API_KEY;
   if (!apiKey) return [];
 

@@ -35,7 +35,8 @@ export default function TrainBoard() {
         setBoard(data);
         setError(null);
       } catch (e) {
-        if (!cancelled) setError(e instanceof Error ? e.message : "Unknown error");
+        if (!cancelled)
+          setError(e instanceof Error ? e.message : "Unknown error");
       }
     }
 
@@ -95,14 +96,14 @@ export default function TrainBoard() {
 
   return (
     <div>
-      <div className="rounded-xl bg-linear-to-b from-zinc-800 to-zinc-900 p-3 sm:p-5 shadow-lg">
-        <div className="rounded bg-[#050302] p-2 sm:p-3 shadow-[inset_0_2px_8px_rgba(0,0,0,0.9)]">
-          <div className="aspect-4/1 flex items-center justify-center">
+      <div className="rounded-xl bg-linear-to-b from-zinc-800 to-zinc-900 p-3 shadow-lg sm:p-5">
+        <div className="rounded bg-[#050302] p-2 shadow-[inset_0_2px_8px_rgba(0,0,0,0.9)] sm:p-3">
+          <div className="flex aspect-4/1 items-center justify-center">
             <canvas
               ref={canvasRef}
               role="img"
               aria-label="Departure board showing the next trains. The same trains are listed below."
-              className="block w-full h-full"
+              className="block h-full w-full"
             />
           </div>
         </div>
@@ -110,20 +111,22 @@ export default function TrainBoard() {
 
       <StatusLine board={board} error={error} />
 
-      <h2 className="font-display text-emerald-900 text-xl font-bold mt-10 mb-4">
+      <h2 className="mt-10 mb-4 font-display text-xl font-bold text-emerald-900">
         Coming up
       </h2>
 
       {!board && !error ? (
         <div className="flex items-center justify-center py-10">
-          <div className="w-6 h-6 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin" />
+          <div className="h-6 w-6 animate-spin rounded-full border-2 border-emerald-500 border-t-transparent" />
         </div>
       ) : trains.length === 0 ? (
-        <div className="text-center py-10 text-stone-500">
-          {board ? "No trains expected in the next two hours." : "Train information is unavailable right now."}
+        <div className="py-10 text-center text-stone-500">
+          {board
+            ? "No trains expected in the next two hours."
+            : "Train information is unavailable right now."}
         </div>
       ) : (
-        <ul className="bg-white border border-stone-200 rounded-xl divide-y divide-stone-200">
+        <ul className="divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white">
           {trains.map((train) => (
             <TrainRow key={train.id} train={train} now={now} />
           ))}
@@ -133,13 +136,19 @@ export default function TrainBoard() {
   );
 }
 
-function StatusLine({ board, error }: { board: BoardData | null; error: string | null }) {
+function StatusLine({
+  board,
+  error,
+}: {
+  board: BoardData | null;
+  error: string | null;
+}) {
   const credit = (
     <>
       Data from{" "}
       <a
         href="https://www.realtimetrains.co.uk"
-        className="text-emerald-600 hover:text-emerald-500 transition-colors"
+        className="text-emerald-600 transition-colors hover:text-emerald-500"
       >
         Realtime Trains
       </a>
@@ -149,7 +158,7 @@ function StatusLine({ board, error }: { board: BoardData | null; error: string |
   if (error && !board) {
     return (
       <>
-        <div className="mt-4 text-sm text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-4 py-2.5">
+        <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-amber-700">
           Couldn't load train information. It will try again shortly.
         </div>
         <p className="mt-3 text-sm text-stone-500">{credit}</p>
@@ -164,7 +173,9 @@ function StatusLine({ board, error }: { board: BoardData | null; error: string |
   ].filter(Boolean);
 
   return (
-    <p className={`mt-3 text-sm ${stale ? "text-amber-700" : "text-stone-500"}`}>
+    <p
+      className={`mt-3 text-sm ${stale ? "text-amber-700" : "text-stone-500"}`}
+    >
       {credit}
       {parts.map((part) => ` · ${part}`)}
       {stale ? " · couldn't refresh just now, showing the last update" : ""}
@@ -185,16 +196,22 @@ function TrainRow({ train, now }: { train: Train; now: number }) {
     <li className="grid grid-cols-[3.5rem_1fr_auto] gap-x-4 gap-y-0.5 px-5 py-3 tabular-nums">
       <time
         dateTime={train.scheduledPass}
-        className={`font-semibold ${train.cancelled ? "line-through text-stone-400" : "text-stone-800"}`}
+        className={`font-semibold ${train.cancelled ? "text-stone-400 line-through" : "text-stone-800"}`}
       >
         {hhmm(train.scheduledPass)}
       </time>
-      <span className={`font-medium ${train.cancelled ? "line-through text-stone-400" : "text-stone-800"}`}>
+      <span
+        className={`font-medium ${train.cancelled ? "text-stone-400 line-through" : "text-stone-800"}`}
+      >
         {train.kind && train.kind !== "Empty train" ? `${train.kind}: ` : ""}
         {train.destination}
       </span>
-      <span className={`text-right text-sm font-medium ${highlight}`}>{status}</span>
-      <span className="col-start-2 col-span-2 text-sm text-stone-500">{detailText(train)}</span>
+      <span className={`text-right text-sm font-medium ${highlight}`}>
+        {status}
+      </span>
+      <span className="col-span-2 col-start-2 text-sm text-stone-500">
+        {detailText(train)}
+      </span>
     </li>
   );
 }

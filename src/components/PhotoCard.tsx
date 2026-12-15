@@ -37,14 +37,14 @@ export default function PhotoCard({ images, title, date, link }: Props) {
                 href={link}
                 target="_blank"
                 rel="noreferrer"
-                className="min-w-0 shrink-0 basis-full h-full"
+                className="h-full min-w-0 shrink-0 basis-full"
                 draggable={false}
               >
                 <img
                   src={src}
                   alt={title || "Photo"}
                   loading={i === 0 ? "eager" : "lazy"}
-                  className="w-full h-full object-cover select-none"
+                  className="h-full w-full object-cover select-none"
                   draggable={false}
                 />
               </a>
@@ -53,27 +53,27 @@ export default function PhotoCard({ images, title, date, link }: Props) {
         </div>
 
         {hasMultiple && (
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 drop-shadow-md">
+          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5 drop-shadow-md">
             {images.map((_, i) => (
               <span
                 key={i}
-                className={`block w-2 h-2 rounded-full transition-all duration-200 ${
+                className={`block h-2 w-2 rounded-full transition-all duration-200 ${
                   i === selectedIndex
-                    ? "bg-white scale-100"
-                    : "bg-white/50 scale-85"
+                    ? "scale-100 bg-white"
+                    : "scale-85 bg-white/50"
                 }`}
               />
             ))}
           </div>
         )}
       </div>
-      <a href={link} target="_blank" rel="noreferrer" className="block mt-3">
+      <a href={link} target="_blank" rel="noreferrer" className="mt-3 block">
         {title && (
-          <p className="text-stone-700 text-sm leading-snug line-clamp-2">
+          <p className="line-clamp-2 text-sm leading-snug text-stone-700">
             {title}
           </p>
         )}
-        <p className="text-stone-400 text-sm mt-1">{date}</p>
+        <p className="mt-1 text-sm text-stone-400">{date}</p>
       </a>
     </div>
   );

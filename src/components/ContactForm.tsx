@@ -85,12 +85,12 @@ export default function ContactForm() {
 
   return (
     <form
-      className="bg-stone-100 rounded-2xl mt-10 mb-10 p-8 border border-stone-200"
+      className="mt-10 mb-10 rounded-2xl border border-stone-200 bg-stone-100 p-8"
       method="post"
       onSubmit={handleSubmit}
     >
       <div className="flex gap-x-5 align-bottom">
-        <div className="flex-1 flex flex-col">
+        <div className="flex flex-1 flex-col">
           <div className="mb-3 grow">
             <label className={labelClass} htmlFor="name">
               Name
@@ -106,16 +106,12 @@ export default function ContactForm() {
             disabled={sending}
           />
         </div>
-        <div className="flex-1 flex flex-col">
+        <div className="flex flex-1 flex-col">
           <div className="mb-3 grow">
             <label htmlFor="email" className={labelClass}>
               Email*
             </label>
-            {errors.email && (
-              <span className={errorClass}>
-                {errors.email}
-              </span>
-            )}
+            {errors.email && <span className={errorClass}>{errors.email}</span>}
           </div>
           <input
             className={`${fieldClass} h-10`}
@@ -134,11 +130,7 @@ export default function ContactForm() {
         <label htmlFor="message" className={labelClass}>
           Message*
         </label>
-        {errors.message && (
-          <span className={errorClass}>
-            {errors.message}
-          </span>
-        )}
+        {errors.message && <span className={errorClass}>{errors.message}</span>}
       </div>
       <textarea
         className={fieldClass}
@@ -150,7 +142,7 @@ export default function ContactForm() {
         disabled={sending}
       />
       <input
-        className="w-[30%] min-w-20 border-2 border-emerald-900 rounded-xl text-xl block mx-auto mb-2 h-12 hover:text-stone-100 hover:bg-emerald-500 hover:border-emerald-500 disabled:text-stone-100 disabled:bg-emerald-500 disabled:border-emerald-500 transition-all duration-200 ease-in-out cursor-pointer disabled:cursor-wait"
+        className="mx-auto mb-2 block h-12 w-[30%] min-w-20 cursor-pointer rounded-xl border-2 border-emerald-900 text-xl transition-all duration-200 ease-in-out hover:border-emerald-500 hover:bg-emerald-500 hover:text-stone-100 disabled:cursor-wait disabled:border-emerald-500 disabled:bg-emerald-500 disabled:text-stone-100"
         type="submit"
         value="Send"
         disabled={sending}
