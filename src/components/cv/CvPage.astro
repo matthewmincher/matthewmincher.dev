@@ -1,0 +1,89 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Obfuscate from "../Obfuscate.astro";
+import CvSection from "./CvSection.astro";
+import {
+  cvVersions,
+  education,
+  personalStatement,
+  type SkillGroup,
+} from "../../data/sharedcv";
+
+interface Props {
+  pageTitle: string;
+  skills: SkillGroup[];
+}
+
+const { pageTitle, skills } = Astro.props;
+const pathname = Astro.url.pathname;
+const current = cvVersions.find((v) => v.url === pathname) ?? cvVersions[0];
+---
+
+<Layout pageTitle={pageTitle}>
+  <div class="page-container pt-12 pb-18 print:py-0">
+    <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
+      <div>
+        <h1 class="m-0 text-display">Matthew Mincher</h1>
+        <div class="mt-3 text-ink-secondary">
+          <p class="m-0">www.matthewmincher.dev</p>
+          <p class="m-0"><Obfuscate email="matthew@mincher.org" /></p>
+          <p class="m-0 hidden print:block"><Obfuscate tel="07791771866" /></p>
+          <p class="m-0">Chester, UK</p>
+        </div>
+      </div>
+      <a href={current.pdfUrl} class="button-primary print:hidden">View as PDF</a>
+    </div>
+
+    <nav aria-label="CV version" class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 print:hidden">
+      <span class="text-ink-muted">Version:</span>
+      {cvVersions.map((version) => {
+        const isCurrent = version === current;
+        return (
+          <a
+            href={version.url}
+            aria-current={isCurrent ? "page" : undefined}
+            class:list={["py-2", isCurrent && "font-bold decoration-4"]}
+          >
+            {version.title}
+          </a>
+        );
+      })}
+    </nav>
+
+    <CvSection title="Personal Statement">
+      <div class="max-w-[760px]">
+        {personalStatement.map((paragraph, i) => (
+          <p class:list={["m-0", i > 0 && "mt-3.5"]}>{paragraph}</p>
+        ))}
+      </div>
+    </CvSection>
+
+    <CvSection title="Skills">
+      <dl class="m-0 flex flex-wrap gap-x-12 gap-y-5">
+        {skills.map((group) => (
+          <div class="flex-[1_1_400px] print:flex-[1_1_40%]">
+            <dt class="font-bold text-cv-green">{group.name}</dt>
+            <dd class="m-0 mt-0.5 text-ink-secondary">{group.skills.join(", ")}</dd>
+          </div>
+        ))}
+      </dl>
+    </CvSection>
+
+    <CvSection title="Experience">
+      <div class="mt-5 flex flex-col gap-10">
+        <slot />
+      </div>
+    </CvSection>
+
+    <CvSection title="Education">
+      <div class="flex flex-col gap-4">
+        {education.map(({ place, result }) => (
+          <div>
+            <h3 class="m-0 text-xl text-cv-green">{place}</h3>
+            <p class="m-0 mt-0.5 italic">{result}</p>
+          </div>
+        ))}
+      </div>
+    </CvSection>
+  </div>
+</Layout>

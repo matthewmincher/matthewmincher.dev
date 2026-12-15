@@ -1,0 +1,13 @@
+---
+interface Props {
+  items: string[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul aria-label="Technologies" class="m-0 mt-3.5 flex break-inside-avoid list-none flex-wrap gap-2 p-0">
+  {items.map((item) => (
+    <li class="rounded-full border border-chip px-3 py-0.5 text-chip text-ink-secondary">{item}</li>
+  ))}
+</ul>

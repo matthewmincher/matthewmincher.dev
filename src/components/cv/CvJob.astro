@@ -1,0 +1,20 @@
+---
+interface Props {
+  heading: string;
+  roles: string[];
+  summary?: string;
+}
+
+const { heading, roles, summary } = Astro.props;
+---
+
+<article>
+  <h3 class="m-0 text-h3 text-cv-green">{heading}</h3>
+  <p class="m-0 mt-1 italic">
+    {roles.map((role, i) => (
+      <>{i > 0 && <br />}{role}</>
+    ))}
+  </p>
+  {summary && <p class="m-0 mt-3 max-w-[820px]">{summary}</p>}
+  <slot />
+</article>

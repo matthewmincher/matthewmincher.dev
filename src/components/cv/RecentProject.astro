@@ -1,0 +1,12 @@
+---
+interface Props {
+  name: string;
+  when: string;
+}
+
+const { name, when } = Astro.props;
+---
+
+<p class="m-0 break-inside-avoid">
+  <strong>{name}</strong> <span class="text-ink-muted">({when})</span><br /><slot />
+</p>

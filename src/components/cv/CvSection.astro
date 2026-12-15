@@ -1,0 +1,12 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<section class="mt-10 border-t border-rule pt-8 first-of-type:mt-8 print:mt-6 print:pt-5">
+  <h2 class="m-0 mb-4 text-h2">{title}</h2>
+  <slot />
+</section>
