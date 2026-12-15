@@ -31,8 +31,8 @@
     "validator": "^13.6.0"
   },
   "devDependencies": {
-    "@iconify-json/fa6-brands": "^1.2.6",
     "@iconify-json/fa6-solid": "^1.2.4",
+    "@iconify-json/simple-icons": "^1.2.107",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "@types/validator": "^13.15.0",

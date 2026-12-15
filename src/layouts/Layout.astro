@@ -5,10 +5,9 @@ import "../styles/global.css";
 
 interface Props {
   pageTitle: string;
-  footerOverlap?: boolean;
 }
 
-const { pageTitle, footerOverlap = false } = Astro.props;
+const { pageTitle } = Astro.props;
 ---
 
 <!doctype html>
@@ -33,7 +32,7 @@ const { pageTitle, footerOverlap = false } = Astro.props;
       <div class="grow overflow-hidden">
         <slot />
       </div>
-      <Footer overlap={footerOverlap} />
+      <Footer />
     </main>
   </body>
 </html>
