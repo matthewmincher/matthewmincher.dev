@@ -1,0 +1,42 @@
+---
+const pathname = Astro.url.pathname;
+
+const links = [
+  { href: "/blog/", label: "Blog" },
+  { href: "/projects/", label: "Projects" },
+  { href: "/cv/", label: "CV" },
+  { href: "/contact/", label: "Contact" },
+];
+
+const isHome = pathname === "/";
+---
+
+<header class="border-b border-rule print:hidden">
+  <div class="page-container flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-6 phone:gap-y-0 phone:py-4">
+    <a
+      href="/"
+      aria-current={isHome ? "page" : undefined}
+      class="text-xl font-bold text-ink no-underline"
+    >
+      Matthew Mincher
+    </a>
+    <nav aria-label="Main">
+      <ul class="m-0 flex list-none flex-wrap gap-x-6 gap-y-1 p-0">
+        {links.map(({ href, label }) => {
+          const inSection = pathname.startsWith(href);
+          return (
+            <li>
+              <a
+                href={href}
+                aria-current={pathname === href ? "page" : undefined}
+                class:list={["inline-block py-2.5", inSection && "font-bold decoration-4"]}
+              >
+                {label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  </div>
+</header>

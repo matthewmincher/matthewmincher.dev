@@ -1,20 +1,124 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+@custom-variant phone (@media (max-width: 600px));
+
 @theme {
-  --font-display: 'Sora', system-ui, sans-serif;
-  --font-body: 'Outfit', system-ui, sans-serif;
+  --font-sans: "Atkinson Hyperlegible", system-ui, sans-serif;
+
+  --color-ink: #16241c;
+  --color-ink-secondary: #3a443e;
+  --color-ink-muted: #4d5751;
+  --color-brand: #33ca7f;
+  --color-brand-dark: #0b6b3a;
+  --color-cv-green: #004f3b;
+  --color-cv-red: #c8322c;
+  --color-rule: #dde2de;
+  --color-rule-light: #eef1ef;
+  --color-placeholder: #e8ece9;
+  --color-chip: #c9d0cb;
+  --color-field: #6b756e;
+  --color-error: #b42318;
+  --color-focus: #1f5fd1;
+
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.6;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.65;
+  --text-display: clamp(2.25rem, 9vw, 3rem);
+  --text-display--line-height: 1.15;
+  --text-h2: 1.625rem;
+  --text-h2--line-height: 1.25;
+  --text-h2-lg: 1.875rem;
+  --text-h2-lg--line-height: 1.2;
+  --text-h3: 1.375rem;
+  --text-h3--line-height: 1.35;
+  --text-meta: 1rem;
+  --text-meta--line-height: 1.5;
+  --text-chip: 0.9375rem;
+  --text-chip--line-height: 1.5;
+
+  --container-page: 65rem;
 }
 
 @layer base {
-  html {
-    line-height: normal;
-    font-family: var(--font-body);
-    letter-spacing: -0.01em;
+  body {
+    margin: 0;
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-weight: 700;
+  }
+
+  a {
+    color: var(--color-ink);
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-brand);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  a:hover {
+    color: var(--color-brand-dark);
+    text-decoration-thickness: 3px;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 
   ::selection {
-    background-color: oklch(69.6% 0.17 162.48 / 0.25);
+    background-color: color-mix(in srgb, var(--color-brand) 30%, transparent);
+  }
+}
+
+@utility page-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding-inline: 2rem;
+
+  @variant phone {
+    padding-inline: 1.25rem;
+  }
+}
+
+@utility button-primary {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--color-ink);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--color-brand-dark);
+    color: #fff;
+  }
+
+  &:disabled {
+    cursor: wait;
+    background: var(--color-ink-muted);
   }
 }
 
@@ -26,8 +130,7 @@
 }
 
 @media print {
-  html {
+  body {
     font-family: system-ui, sans-serif;
-    letter-spacing: normal;
   }
 }
