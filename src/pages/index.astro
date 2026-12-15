@@ -8,46 +8,74 @@ import { getCurrentlyReading } from "../data/bookwyrm";
 import { getRecentTracks } from "../data/lastfm";
 import RecentListens from "../components/RecentListens";
 import PhotoCard from "../components/PhotoCard";
+import ChesterNow from "../components/ChesterNow";
+import SeeMoreLink from "../components/SeeMoreLink.astro";
 import meImage from "../images/me.jpeg";
 import mapImage from "../images/map.png";
 
 const recentPhotos = await getRecentPosts(4);
-const books = await getCurrentlyReading(4);
+const books = await getCurrentlyReading(8);
 const recentTracks = await getRecentTracks(10);
 ---
 
-<Layout pageTitle="Home" footerOverlap>
-  <div class="w-[120px] h-[120px] bg-gray-400 mt-16 mx-auto overflow-hidden rounded-3xl ring-4 ring-emerald-500/20 ring-offset-4 ring-offset-white">
-    <Image src={meImage} width={120} height={120} quality={100} alt="Matthew Mincher" />
-  </div>
-  <h1 class="font-display text-emerald-500 text-center text-5xl md:text-6xl my-2 font-bold">Matthew Mincher</h1>
-  <div class="text-center text-gray-500 tracking-wide text-lg font-light">Full Stack Developer.</div>
-
-  <div class="md:hidden mt-8 bg-emerald-950 overflow-hidden aspect-video">
-    <Image src={mapImage} width={488} height={310} quality={100} alt="Based in Chester, UK" class="w-full h-full object-cover" />
+<Layout pageTitle="Home">
+  <!-- Phones: avatar beside the name, left-aligned like the sections below. md+: centred and stacked. -->
+  <div class="px-5 mt-10 md:mt-16">
+    <div class="mx-auto max-w-7xl flex items-center gap-4 md:flex-col md:gap-0 md:text-center">
+      <div class="size-18 md:size-30 shrink-0 bg-stone-400 overflow-hidden rounded-2xl md:rounded-3xl ring-2 md:ring-4 ring-emerald-500/20 ring-offset-2 md:ring-offset-4 ring-offset-white">
+        <Image
+          src={meImage}
+          width={120}
+          height={120}
+          quality={100}
+          alt="Matthew Mincher"
+          class="size-full object-cover"
+        />
+      </div>
+      <div class="min-w-0">
+        <h1 class="font-display text-emerald-500 text-4xl min-[360px]:text-5xl min-[440px]:text-[length:clamp(2.125rem,calc((100vw_-_8.5rem)/9.2),3rem)] min-[440px]:whitespace-nowrap md:text-6xl md:whitespace-normal md:my-2 font-bold">
+          Matthew Mincher
+        </h1>
+        <div class="mt-1 md:mt-0 text-stone-500 tracking-wide text-base md:text-lg font-light">
+          Full Stack Developer.
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="mt-16 mb-10 px-5">
-    <div class="w-full mx-auto max-w-screen-xl">
-      <h2 class="font-display text-emerald-500 opacity-80 text-4xl mb-8 font-bold">Recent photos</h2>
+    <div class="w-full mx-auto max-w-7xl">
+      <h2 class="font-display text-emerald-500 opacity-80 text-3xl md:text-4xl mb-6 md:mb-8 font-bold">
+        Recent photos
+      </h2>
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5">
         {recentPhotos.map((post) => (
           <PhotoCard
             client:visible
             images={post.images}
             title={post.title}
-            date={post.date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
+            date={post.date.toLocaleDateString("en-GB", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+            })}
             link={post.link}
           />
         ))}
       </div>
+      <SeeMoreLink
+        href="https://pixelfed.social/matthewmincher"
+        service="Pixelfed"
+      />
     </div>
   </div>
 
   <div class="mt-16 mb-10 px-5">
-    <div class="w-full mx-auto max-w-screen-xl">
-      <h2 class="font-display text-emerald-500 opacity-80 text-4xl mb-8 font-bold">Currently reading</h2>
-      <div class="grid grid-cols-4 gap-3 md:gap-5">
+    <div class="w-full mx-auto max-w-7xl">
+      <h2 class="font-display text-emerald-500 opacity-80 text-3xl md:text-4xl mb-6 md:mb-8 font-bold">
+        Currently reading
+      </h2>
+      <div class="grid grid-cols-4 gap-4 md:grid-cols-8 md:gap-5">
         {books.map((book) => (
           <a
             href={book.bookUrl}
@@ -55,7 +83,7 @@ const recentTracks = await getRecentTracks(10);
             rel="noreferrer"
             class="group block"
           >
-            <div class="relative aspect-[2/3] overflow-hidden rounded-xl bg-gray-100">
+            <div class="relative aspect-2/3 overflow-hidden rounded-xl bg-stone-100">
               {book.coverUrl && (
                 <Image
                   src={book.coverUrl}
@@ -65,19 +93,25 @@ const recentTracks = await getRecentTracks(10);
                   class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
               )}
-              <div class={`absolute top-2 right-2 md:top-3 md:right-3 text-white text-xs md:text-sm font-medium px-1.5 py-0.5 md:px-2.5 md:py-1 rounded-lg backdrop-blur-sm ${book.status === "reading" ? "bg-emerald-600/80" : "bg-black/60"}`}>
+              <div
+                class={`absolute top-1.5 right-1.5 text-white text-xs font-medium px-1.5 py-0.5 rounded-md backdrop-blur-sm ${book.status === "reading" ? "bg-emerald-600/80" : "bg-black/60"}`}
+              >
                 {book.status === "reading" ? "Reading" : "Finished"}
               </div>
             </div>
-            <div class="mt-2 md:mt-3">
-              <p class="text-gray-700 text-xs md:text-sm font-medium leading-snug line-clamp-2">{book.title}</p>
-              <p class="text-gray-400 text-xs md:text-sm mt-0.5 md:mt-1">{book.author}</p>
+            <div class="mt-2 xl:mt-3">
+              <p class="text-stone-700 text-xs xl:text-sm font-medium leading-snug line-clamp-2">
+                {book.title}
+              </p>
+              <p class="text-stone-400 text-xs xl:text-sm mt-0.5 xl:mt-1">
+                {book.author}
+              </p>
               {book.rating && (
-                <div class="flex gap-0.5 mt-0.5 md:mt-1">
+                <div class="flex gap-0.5 mt-0.5 xl:mt-1">
                   {Array.from({ length: 5 }, (_, i) => (
                     <Icon
                       name="fa6-solid:star"
-                      class={`w-2.5 h-2.5 md:w-3.5 md:h-3.5 ${i < book.rating! ? "text-amber-400" : "text-gray-200"}`}
+                      class={`w-2.5 h-2.5 xl:w-3 xl:h-3 ${i < book.rating! ? "text-amber-400" : "text-stone-200"}`}
                     />
                   ))}
                 </div>
@@ -86,57 +120,110 @@ const recentTracks = await getRecentTracks(10);
           </a>
         ))}
       </div>
+      <SeeMoreLink
+        href="https://bookwyrm.social/user/matthewmincher"
+        service="BookWyrm"
+      />
     </div>
   </div>
 
   {recentTracks.length > 0 && (
     <div class="mt-16 mb-10 px-5">
-      <div class="w-full mx-auto max-w-screen-xl">
-        <h2 class="font-display text-emerald-500 opacity-80 text-4xl mb-8 font-bold">Recent listens</h2>
+      <div class="w-full mx-auto max-w-7xl">
+        <h2 class="font-display text-emerald-500 opacity-80 text-3xl md:text-4xl mb-6 md:mb-8 font-bold">
+          Recent listens
+        </h2>
         <RecentListens client:load initialTracks={recentTracks} />
       </div>
     </div>
   )}
 
-  <div class="bg-emerald-950 mt-16 py-8 lg:pb-22 px-5">
-    <div class="w-full mx-auto max-w-screen-xl">
-      <div class="relative md:pt-0">
-        <h2 class="font-display text-emerald-500 opacity-80 text-4xl mb-8 font-bold">Around the web</h2>
+  <div class="bg-emerald-950 mt-16 py-8 px-5">
+    <div class="w-full mx-auto max-w-7xl">
+      <div class="lg:grid lg:grid-cols-[1fr_24rem] lg:gap-x-12 xl:grid-cols-[1fr_30.5rem] xl:gap-x-16">
+        <h2 class="font-display text-emerald-500 opacity-80 text-3xl md:text-4xl mb-6 md:mb-8 font-bold lg:col-span-2">
+          Around the web
+        </h2>
 
-        <div class="hidden md:block md:absolute md:right-0 md:top-0 md:max-w-xs lg:max-w-none lg:-right-14 lg:top-auto lg:-bottom-14 bg-white rounded-xl overflow-hidden border-1 border-stone-100">
-          <Image src={mapImage} width={488} height={310} quality={100} alt="Based in Chester, UK" />
+        <div class="min-w-0">
+          <ul class="grid grid-cols-2 gap-x-5 sm:gap-x-8 border-t border-white/10">
+            {contactData.professional.map((link) => (
+              <li class="border-b border-white/10">
+                <a
+                  class="group flex items-center gap-4 py-5 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400"
+                  href={link.link}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <Icon
+                    name={link.icon}
+                    class="w-8 h-8 shrink-0 text-stone-100 transition-colors group-hover:text-emerald-400"
+                  />
+                  <span class="min-w-0">
+                    <span class="block font-display text-xl font-bold text-stone-100 transition-colors group-hover:text-emerald-400">
+                      {link.label}
+                    </span>
+                    {link.handle && (
+                      <span class="block text-sm text-stone-400 truncate">
+                        {link.handle}
+                      </span>
+                    )}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <ul class="mt-6 columns-2 gap-x-5 sm:gap-x-8">
+            {contactData.personal.map((link) => (
+              <li class="break-inside-avoid border-b border-white/10">
+                <a
+                  class="group flex items-center gap-3 py-3 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+                  href={link.link}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <Icon
+                    name={link.icon}
+                    class="w-5 h-5 shrink-0 text-stone-300 transition-colors group-hover:text-emerald-400"
+                  />
+                  <span class="font-medium text-stone-100 transition-colors group-hover:text-emerald-400">
+                    {link.label}
+                  </span>
+                  {link.handle && (
+                    <span class="hidden sm:block min-w-0 text-sm text-stone-400 truncate">
+                      {link.handle}
+                    </span>
+                  )}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <link rel="me" href="https://mastodon.social/@matthewmincher" />
         </div>
 
-        <div class="mb-8 flex gap-x-10">
-          {contactData.professional.map((link) => (
-            <a
-              class="text-stone-100 hover:text-emerald-500"
-              title={link.label}
-              aria-label={link.label}
-              href={link.link}
-              target="_blank"
-              rel="noreferrer"
+        <div class="mt-8 md:mt-10 lg:mt-0">
+          <div class="relative overflow-hidden rounded-xl bg-stone-900 ring-1 ring-white/10 lg:h-full">
+            <Image
+              src={mapImage}
+              width={488}
+              height={310}
+              quality={100}
+              alt="Based in Chester, UK"
+              class="block w-full h-52 md:h-48 object-cover object-[55.6%_57%] lg:absolute lg:inset-0 lg:h-full invert hue-rotate-180 saturate-60 brightness-85 contrast-90"
+            />
+            <span
+              class="absolute z-10 left-[55.6%] top-[57%] -translate-x-1/2 -translate-y-1/2 size-3 rounded-full bg-emerald-400 ring-4 ring-emerald-400/25"
+              aria-hidden="true"
             >
-              <Icon name={link.icon} class="w-16 h-16" />
-            </a>
-          ))}
+              <span class="absolute inset-0 rounded-full bg-emerald-400 motion-safe:animate-ping motion-safe:[animation-duration:2.5s]"></span>
+            </span>
+            <div class="absolute inset-x-0 bottom-0 bg-linear-to-t from-stone-950 via-stone-950/70 to-transparent px-5 pt-10 pb-4">
+              <ChesterNow client:visible />
+            </div>
+          </div>
         </div>
-        <div class="flex gap-x-10">
-          {contactData.personal.map((link) => (
-            <a
-              class="text-stone-100 hover:text-emerald-500"
-              title={link.label}
-              aria-label={link.label}
-              href={link.link}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Icon name={link.icon} class="w-8 h-8" />
-            </a>
-          ))}
-        </div>
-
-        <link rel="me" href="https://mastodon.social/@matthewmincher" />
       </div>
     </div>
   </div>

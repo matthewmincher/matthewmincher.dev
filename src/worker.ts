@@ -22,12 +22,42 @@ const ENTITY_ALIASES: Record<string, string> = {
 
 const RANGE_CONFIG: Record<
   string,
-  { fluxRange: string; aggregate?: string; cacheTTL: number; compareRange?: string; compareStop?: string }
+  {
+    fluxRange: string;
+    aggregate?: string;
+    cacheTTL: number;
+    compareRange?: string;
+    compareStop?: string;
+  }
 > = {
-  "1h": { fluxRange: "-1h", aggregate: "5m", cacheTTL: 300, compareRange: "-25h", compareStop: "-24h" },
-  "24h": { fluxRange: "-24h", aggregate: "10m", cacheTTL: 600, compareRange: "-48h", compareStop: "-24h" },
-  "7d": { fluxRange: "-7d", aggregate: "30m", cacheTTL: 1800, compareRange: "-14d", compareStop: "-7d" },
-  "30d": { fluxRange: "-30d", aggregate: "1h", cacheTTL: 3600, compareRange: "-60d", compareStop: "-30d" },
+  "1h": {
+    fluxRange: "-1h",
+    aggregate: "5m",
+    cacheTTL: 300,
+    compareRange: "-25h",
+    compareStop: "-24h",
+  },
+  "24h": {
+    fluxRange: "-24h",
+    aggregate: "10m",
+    cacheTTL: 600,
+    compareRange: "-48h",
+    compareStop: "-24h",
+  },
+  "7d": {
+    fluxRange: "-7d",
+    aggregate: "30m",
+    cacheTTL: 1800,
+    compareRange: "-14d",
+    compareStop: "-7d",
+  },
+  "30d": {
+    fluxRange: "-30d",
+    aggregate: "1h",
+    cacheTTL: 3600,
+    compareRange: "-60d",
+    compareStop: "-30d",
+  },
 };
 
 interface ClimateDataPoint {
@@ -190,7 +220,9 @@ async function queryInfluxDB(env: Env, query: string): Promise<string> {
 
   if (!res.ok) {
     const body = await res.text();
-    throw new Error(`InfluxDB query failed (${res.status}): ${body.slice(0, 200)}`);
+    throw new Error(
+      `InfluxDB query failed (${res.status}): ${body.slice(0, 200)}`,
+    );
   }
 
   return res.text();
@@ -221,16 +253,20 @@ async function handleClimate(
 
   if (!env.INFLUXDB_TOKEN || !env.INFLUXDB_ORG) {
     return Response.json(
-      { error: "InfluxDB not configured", detail: `token=${!!env.INFLUXDB_TOKEN}, org=${!!env.INFLUXDB_ORG}` },
+      {
+        error: "InfluxDB not configured",
+        detail: `token=${!!env.INFLUXDB_TOKEN}, org=${!!env.INFLUXDB_ORG}`,
+      },
       { status: 503 },
     );
   }
 
   try {
     const currentQuery = buildFluxQuery(range, config.fluxRange);
-    const previousQuery = compare && config.compareRange && config.compareStop
-      ? buildFluxQuery(range, config.compareRange, config.compareStop)
-      : null;
+    const previousQuery =
+      compare && config.compareRange && config.compareStop
+        ? buildFluxQuery(range, config.compareRange, config.compareStop)
+        : null;
 
     const [currentCSV, previousCSV] = await Promise.all([
       queryInfluxDB(env, currentQuery),
@@ -252,7 +288,10 @@ async function handleClimate(
     return response;
   } catch (e) {
     const message = e instanceof Error ? e.message : "Unknown error";
-    return Response.json({ error: "Failed to fetch climate data", detail: message }, { status: 502 });
+    return Response.json(
+      { error: "Failed to fetch climate data", detail: message },
+      { status: 502 },
+    );
   }
 }
 
@@ -269,10 +308,7 @@ async function handleForecast(
   if (cached) return cached;
 
   if (!env.INFLUXDB_TOKEN || !env.INFLUXDB_ORG) {
-    return Response.json(
-      { error: "InfluxDB not configured" },
-      { status: 503 },
-    );
+    return Response.json({ error: "InfluxDB not configured" }, { status: 503 });
   }
 
   try {
@@ -292,7 +328,10 @@ async function handleForecast(
     return response;
   } catch (e) {
     const message = e instanceof Error ? e.message : "Unknown error";
-    return Response.json({ error: "Failed to fetch forecast", detail: message }, { status: 502 });
+    return Response.json(
+      { error: "Failed to fetch forecast", detail: message },
+      { status: 502 },
+    );
   }
 }
 
@@ -331,9 +370,7 @@ async function handleLastfm(
         : null;
       const imageUrl =
         extralarge?.["#text"] ||
-        (Array.isArray(images)
-          ? images[images.length - 1]?.["#text"]
-          : null) ||
+        (Array.isArray(images) ? images[images.length - 1]?.["#text"] : null) ||
         null;
 
       return {

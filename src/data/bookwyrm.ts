@@ -47,12 +47,8 @@ function mapBook(
   };
 }
 
-export async function getCurrentlyReading(
-  total = 4,
-): Promise<BookwyrmBook[]> {
-  const readingShelf = await fetchJson(
-    `${BOOKWYRM_USER}/books/reading?page=1`,
-  );
+export async function getCurrentlyReading(total = 4): Promise<BookwyrmBook[]> {
+  const readingShelf = await fetchJson(`${BOOKWYRM_USER}/books/reading?page=1`);
   const readingItems = readingShelf.orderedItems ?? [];
 
   const needed = Math.max(0, total - readingItems.length);
@@ -79,11 +75,8 @@ export async function getCurrentlyReading(
   const books = await Promise.all(
     allItems.map(async ({ item, status }) => {
       const authorUrl = item.authors?.[0];
-      const authorName = authorUrl
-        ? await resolveAuthor(authorUrl)
-        : "Unknown";
-      const rating =
-        status === "finished" ? ratings.get(item.id) : undefined;
+      const authorName = authorUrl ? await resolveAuthor(authorUrl) : "Unknown";
+      const rating = status === "finished" ? ratings.get(item.id) : undefined;
       return mapBook(item, authorName, status, rating);
     }),
   );

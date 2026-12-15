@@ -1,0 +1,31 @@
+---
+// Matches the "See more on Last.fm" link in RecentListens.tsx. The larger top
+// margin makes up for the padding the track rows have below them.
+interface Props {
+  href: string;
+  service: string;
+}
+
+const { href, service } = Astro.props;
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noreferrer"
+  class="mt-5 inline-flex items-center gap-1 text-sm text-emerald-600 transition-colors hover:text-emerald-500"
+>
+  See more on {service}
+  <svg
+    class="h-3 w-3"
+    viewBox="0 0 16 16"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M6 3l5 5-5 5"></path>
+  </svg>
+</a>
