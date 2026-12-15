@@ -9,7 +9,7 @@ import pdfIcon from "../../images/icon_pdf.svg";
 
 <Layout pageTitle="CV - Backend">
   <SubNavbar items={focusLinks} />
-  <div class="w-full max-w-screen-xl mx-auto print:px-4 px-5">
+  <div class="w-full max-w-7xl mx-auto print:px-4 px-5">
     <div class="float-end mr-7 text-sm group print:hidden">
       <a
         href="https://assets.matthewmincher.dev/matthewmincher-cv-backend.pdf"
@@ -85,7 +85,7 @@ import pdfIcon from "../../images/icon_pdf.svg";
     <div>
       <div class="ml-10 pt-2.5">
         <div class="pb-4">
-          <h4 style="color: #DC3A34;">Gangster Paradise App</h4>
+          <h4 class="text-gangster-paradise">Gangster Paradise App</h4>
           <div class="text-xs">
             <a class="border-b-2 border-stone-300 border-dashed hover:border-emerald-500 hover:text-emerald-500" href="https://www.gangsterparadiseapp.com" target="_blank" rel="noreferrer">https://www.gangsterparadiseapp.com</a>
             <span class="print:hidden"><Icon name="fa6-solid:up-right-from-square" class="ml-1 w-4 h-4 inline-block" /></span>
@@ -102,24 +102,24 @@ import pdfIcon from "../../images/icon_pdf.svg";
           <div>
             <ul class="list-none">
               {['PHP', 'MySQL', 'REST', 'ReactPHP', 'ZeroMQ', 'Redis', 'Memcached', 'Solr', 'API Integration'].map((s) => (
-                <li class="border-b-2 border-dotted border-gray-300 mr-4 mb-1 inline-block">{s}</li>
+                <li class="border-b-2 border-dotted border-stone-300 mr-4 mb-1 inline-block">{s}</li>
               ))}
             </ul>
           </div>
           <div>
             <h5 class="text-[0.83em] font-bold mt-2">Recent Major Projects for GP</h5>
 
-            <div class="border-l-2 border-l-gray-300 mt-2 ml-5 pl-5">
+            <div class="border-l-2 border-l-stone-300 mt-2 ml-5 pl-5">
               <div class="text-sm"><strong>"OCs"</strong> (released summer 2020, updated autumn 2021)</div>
-              <p class="my-[3px]">Websockets and ReactPHP were used to allow players to collaborate in real time. Departure from our usual API methodology which allowed us to improve reactivity without overburdening game clients.</p>
+              <p class="my-0.75">Websockets and ReactPHP were used to allow players to collaborate in real time. Departure from our usual API methodology which allowed us to improve reactivity without overburdening game clients.</p>
             </div>
 
-            <div class="border-l-2 border-l-gray-300 mt-2 ml-5 pl-5">
+            <div class="border-l-2 border-l-stone-300 mt-2 ml-5 pl-5">
               <div class="text-sm"><strong>Account Deletion</strong> (autumn 2021)</div>
-              <p class="my-[3px]">Self service account deletion to comply with app store guidelines above and beyond GDPR. Additions to our web based account management portal, modifications to our moderator web app to help them process deletions, as well as game API changes to support erasure of personal data automatically.</p>
+              <p class="my-0.75">Self service account deletion to comply with app store guidelines above and beyond GDPR. Additions to our web based account management portal, modifications to our moderator web app to help them process deletions, as well as game API changes to support erasure of personal data automatically.</p>
             </div>
 
-            <div class="border-l-2 border-l-gray-300 mt-2 ml-5 pl-5">
+            <div class="border-l-2 border-l-stone-300 mt-2 ml-5 pl-5">
               <div class="text-sm"><strong>Voided Purchase Management</strong> (early 2020)</div>
               <p>Handle one-time notifications from Apple, and proactively interact with the Google Play API to reduce refund abuse. Link notifications to purchases and game accounts to inform players of issues and facilitate moderator action.</p>
             </div>
@@ -136,7 +136,7 @@ import pdfIcon from "../../images/icon_pdf.svg";
         <div>
           <ul class="list-none">
             {['REST', 'Client Integration', 'iOS (Swift)', 'Android (Java)', 'Security / Robustness', 'Encryption', 'Authentication', 'Agile'].map((s) => (
-              <li class="border-b-2 border-dotted border-gray-300 mr-4 mb-1 inline-block">{s}</li>
+              <li class="border-b-2 border-dotted border-stone-300 mr-4 mb-1 inline-block">{s}</li>
             ))}
           </ul>
         </div>
@@ -153,7 +153,7 @@ import pdfIcon from "../../images/icon_pdf.svg";
         <div>
           <ul class="list-none">
             {['PHP', 'MySQL', 'REST', 'Linux', 'Docker', 'RabbitMQ', 'API Integration', 'In App Billing', 'Push Notifications', 'Game Design'].map((s) => (
-              <li class="border-b-2 border-dotted border-gray-300 mr-4 mb-1 inline-block">{s}</li>
+              <li class="border-b-2 border-dotted border-stone-300 mr-4 mb-1 inline-block">{s}</li>
             ))}
           </ul>
         </div>
@@ -169,7 +169,7 @@ import pdfIcon from "../../images/icon_pdf.svg";
         <div>
           <ul class="list-none">
             {['PHP', 'MySQL', 'HTML/CSS', 'Javascript', 'Twig', 'Linux', 'ReactPHP', 'RabbitMQ'].map((s) => (
-              <li class="border-b-2 border-dotted border-gray-300 mr-4 mb-1 inline-block">{s}</li>
+              <li class="border-b-2 border-dotted border-stone-300 mr-4 mb-1 inline-block">{s}</li>
             ))}
           </ul>
         </div>
@@ -184,7 +184,7 @@ import pdfIcon from "../../images/icon_pdf.svg";
     <div>
       <ul class="list-none">
         {['PHP', 'MySQL', 'Linux', 'Solr'].map((s) => (
-          <li class="border-b-2 border-dotted border-gray-300 mr-4 mb-1 inline-block">{s}</li>
+          <li class="border-b-2 border-dotted border-stone-300 mr-4 mb-1 inline-block">{s}</li>
         ))}
       </ul>
     </div>
@@ -197,7 +197,7 @@ import pdfIcon from "../../images/icon_pdf.svg";
     <div>
       <ul class="list-none">
         {['PHP', 'MySQL', 'jQuery', 'HTML/CSS', 'Game Design'].map((s) => (
-          <li class="border-b-2 border-dotted border-gray-300 mr-4 mb-1 inline-block">{s}</li>
+          <li class="border-b-2 border-dotted border-stone-300 mr-4 mb-1 inline-block">{s}</li>
         ))}
       </ul>
     </div>

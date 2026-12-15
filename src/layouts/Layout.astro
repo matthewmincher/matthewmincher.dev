@@ -27,7 +27,7 @@ const { pageTitle, footerOverlap = false } = Astro.props;
   <body>
     <main class="border-t-4 border-emerald-900 box-border min-h-screen flex flex-col">
       <Navbar />
-      <div class="flex-grow overflow-hidden">
+      <div class="grow overflow-hidden">
         <slot />
       </div>
       <Footer overlap={footerOverlap} />

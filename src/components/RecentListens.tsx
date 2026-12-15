@@ -5,8 +5,8 @@ interface Props {
   initialTracks: LastfmTrack[];
 }
 
-function timeAgo(timestamp: number): string {
-  const seconds = Math.floor(Date.now() / 1000 - timestamp);
+function timeAgo(timestamp: number, now: number): string {
+  const seconds = Math.floor(now / 1000 - timestamp);
   if (seconds < 60) return "just now";
   const minutes = Math.floor(seconds / 60);
   if (minutes < 60) return `${minutes}m ago`;
@@ -18,22 +18,51 @@ function timeAgo(timestamp: number): string {
 
 function EqBars() {
   return (
-    <div className="flex items-end gap-[2px] h-3">
-      <style>{`
-        @keyframes eq1 { 0%,100% { height: 30%; } 50% { height: 100%; } }
-        @keyframes eq2 { 0%,100% { height: 60%; } 30% { height: 20%; } 70% { height: 90%; } }
-        @keyframes eq3 { 0%,100% { height: 50%; } 40% { height: 100%; } 80% { height: 25%; } }
-      `}</style>
-      <span className="w-[2px] rounded-full bg-emerald-400" style={{ animation: "eq1 0.8s ease-in-out infinite" }} />
-      <span className="w-[2px] rounded-full bg-emerald-400" style={{ animation: "eq2 0.7s ease-in-out infinite" }} />
-      <span className="w-[2px] rounded-full bg-emerald-400" style={{ animation: "eq3 0.9s ease-in-out infinite" }} />
+    <div className="flex items-end gap-0.5 h-3">
+      <span className="w-0.5 rounded-full bg-emerald-400 animate-eq-1" />
+      <span className="w-0.5 rounded-full bg-emerald-400 animate-eq-2" />
+      <span className="w-0.5 rounded-full bg-emerald-400 animate-eq-3" />
     </div>
+  );
+}
+
+// `now` is null until mount: the page is prerendered, so a relative time
+// computed on the server would never match the client's clock.
+function TrackRow({ track, now }: { track: LastfmTrack; now: number | null }) {
+  return (
+    <li className="flex items-center gap-3 py-1.5">
+      <div className="w-10 h-10 rounded-lg overflow-hidden bg-stone-100 shrink-0">
+        {track.imageUrl ? (
+          <img src={track.imageUrl} alt="" loading="lazy" className="w-full h-full object-cover" />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center bg-linear-to-br from-stone-100 to-stone-200">
+            <svg className="w-4 h-4 text-stone-300" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55C7.79 13 6 14.79 6 17s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+            </svg>
+          </div>
+        )}
+      </div>
+      <div className="min-w-0 flex-1">
+        <p className="text-stone-700 text-sm font-medium truncate">{track.name}</p>
+        <p className="text-stone-400 text-xs truncate">{track.artist}</p>
+      </div>
+      <span className="text-stone-400 text-xs whitespace-nowrap shrink-0">
+        {track.nowPlaying ? (
+          <span className="flex items-center gap-1.5 text-emerald-500 font-medium">
+            <EqBars />
+            Now
+          </span>
+        ) : track.timestamp && now !== null ? (
+          timeAgo(track.timestamp, now)
+        ) : ""}
+      </span>
+    </li>
   );
 }
 
 export default function RecentListens({ initialTracks }: Props) {
   const [tracks, setTracks] = useState(initialTracks);
-  const [, setTick] = useState(0);
+  const [now, setNow] = useState<number | null>(null);
 
   useEffect(() => {
     let interval: ReturnType<typeof setInterval> | null = null;
@@ -69,7 +98,8 @@ export default function RecentListens({ initialTracks }: Props) {
   }, []);
 
   useEffect(() => {
-    const timer = setInterval(() => setTick((t) => t + 1), 60_000);
+    setNow(Date.now());
+    const timer = setInterval(() => setNow(Date.now()), 60_000);
     return () => clearInterval(timer);
   }, []);
 
@@ -78,50 +108,18 @@ export default function RecentListens({ initialTracks }: Props) {
   const leftCol = tracks.slice(0, 5);
   const rightCol = tracks.slice(5);
 
-  function TrackRow({ track, i }: { track: LastfmTrack; i: number }) {
-    return (
-      <li className="flex items-center gap-3 py-1.5">
-        <div className="w-10 h-10 rounded-lg overflow-hidden bg-gray-100 shrink-0">
-          {track.imageUrl ? (
-            <img src={track.imageUrl} alt="" loading="lazy" className="w-full h-full object-cover" />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200">
-              <svg className="w-4 h-4 text-gray-300" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55C7.79 13 6 14.79 6 17s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
-              </svg>
-            </div>
-          )}
-        </div>
-        <div className="min-w-0 flex-1">
-          <p className="text-gray-700 text-sm font-medium truncate">{track.name}</p>
-          <p className="text-gray-400 text-xs truncate">{track.artist}</p>
-        </div>
-        <span className="text-gray-400 text-xs whitespace-nowrap shrink-0">
-          {track.nowPlaying ? (
-            <span className="flex items-center gap-1.5 text-emerald-500 font-medium">
-              <EqBars />
-              Now
-            </span>
-          ) : track.timestamp ? (
-            timeAgo(track.timestamp)
-          ) : ""}
-        </span>
-      </li>
-    );
-  }
-
   return (
     <div>
       <div className="grid grid-cols-1 md:grid-cols-2 md:gap-x-12">
         <ul className="space-y-1">
           {leftCol.map((track, i) => (
-            <TrackRow key={`${track.name}-${track.artist}-${i}`} track={track} i={i} />
+            <TrackRow key={`${track.name}-${track.artist}-${i}`} track={track} now={now} />
           ))}
         </ul>
         {rightCol.length > 0 && (
           <ul className="hidden md:block space-y-1">
             {rightCol.map((track, i) => (
-              <TrackRow key={`${track.name}-${track.artist}-${i}`} track={track} i={i} />
+              <TrackRow key={`${track.name}-${track.artist}-${i}`} track={track} now={now} />
             ))}
           </ul>
         )}

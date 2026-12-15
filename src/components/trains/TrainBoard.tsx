@@ -97,7 +97,7 @@ export default function TrainBoard() {
     <div>
       <div className="rounded-xl bg-linear-to-b from-zinc-800 to-zinc-900 p-3 sm:p-5 shadow-lg">
         <div className="rounded bg-[#050302] p-2 sm:p-3 shadow-[inset_0_2px_8px_rgba(0,0,0,0.9)]">
-          <div className="aspect-[4/1] flex items-center justify-center">
+          <div className="aspect-4/1 flex items-center justify-center">
             <canvas
               ref={canvasRef}
               role="img"
@@ -119,7 +119,7 @@ export default function TrainBoard() {
           <div className="w-6 h-6 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin" />
         </div>
       ) : trains.length === 0 ? (
-        <div className="text-center py-10 text-gray-500">
+        <div className="text-center py-10 text-stone-500">
           {board ? "No trains expected in the next two hours." : "Train information is unavailable right now."}
         </div>
       ) : (
@@ -152,7 +152,7 @@ function StatusLine({ board, error }: { board: BoardData | null; error: string |
         <div className="mt-4 text-sm text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-4 py-2.5">
           Couldn't load train information. It will try again shortly.
         </div>
-        <p className="mt-3 text-sm text-gray-500">{credit}</p>
+        <p className="mt-3 text-sm text-stone-500">{credit}</p>
       </>
     );
   }
@@ -164,7 +164,7 @@ function StatusLine({ board, error }: { board: BoardData | null; error: string |
   ].filter(Boolean);
 
   return (
-    <p className={`mt-3 text-sm ${stale ? "text-amber-700" : "text-gray-500"}`}>
+    <p className={`mt-3 text-sm ${stale ? "text-amber-700" : "text-stone-500"}`}>
       {credit}
       {parts.map((part) => ` · ${part}`)}
       {stale ? " · couldn't refresh just now, showing the last update" : ""}
@@ -179,22 +179,22 @@ function TrainRow({ train, now }: { train: Train; now: number }) {
       ? "text-amber-700"
       : status === "Due" || status === "Passing"
         ? "text-emerald-600"
-        : "text-gray-500";
+        : "text-stone-500";
 
   return (
     <li className="grid grid-cols-[3.5rem_1fr_auto] gap-x-4 gap-y-0.5 px-5 py-3 tabular-nums">
       <time
         dateTime={train.scheduledPass}
-        className={`font-semibold ${train.cancelled ? "line-through text-gray-400" : "text-gray-800"}`}
+        className={`font-semibold ${train.cancelled ? "line-through text-stone-400" : "text-stone-800"}`}
       >
         {hhmm(train.scheduledPass)}
       </time>
-      <span className={`font-medium ${train.cancelled ? "line-through text-gray-400" : "text-gray-800"}`}>
+      <span className={`font-medium ${train.cancelled ? "line-through text-stone-400" : "text-stone-800"}`}>
         {train.kind && train.kind !== "Empty train" ? `${train.kind}: ` : ""}
         {train.destination}
       </span>
       <span className={`text-right text-sm font-medium ${highlight}`}>{status}</span>
-      <span className="col-start-2 col-span-2 text-sm text-gray-500">{detailText(train)}</span>
+      <span className="col-start-2 col-span-2 text-sm text-stone-500">{detailText(train)}</span>
     </li>
   );
 }

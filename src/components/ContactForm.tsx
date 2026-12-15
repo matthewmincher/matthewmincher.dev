@@ -7,6 +7,12 @@ interface FormData {
   message: string;
 }
 
+const fieldClass =
+  "w-full text-xl box-border border border-stone-200 rounded-lg p-2 outline-emerald-500 mb-5 transition-colors focus:border-emerald-500";
+const labelClass = "text-xl text-emerald-900";
+const errorClass =
+  "float-end text-xs leading-5 text-red-600 transition-all duration-200 ease-in-out";
+
 interface FormErrors {
   [key: string]: string;
 }
@@ -85,13 +91,13 @@ export default function ContactForm() {
     >
       <div className="flex gap-x-5 align-bottom">
         <div className="flex-1 flex flex-col">
-          <div className="mb-3 flex-grow">
-            <label className="text-xl text-emerald-900" htmlFor="name">
+          <div className="mb-3 grow">
+            <label className={labelClass} htmlFor="name">
               Name
             </label>
           </div>
           <input
-            className="w-full h-10 text-xl box-border border border-stone-200 rounded-lg p-2 outline-emerald-500 mb-5 transition-colors focus:border-emerald-500"
+            className={`${fieldClass} h-10`}
             id="name"
             type="text"
             name="name"
@@ -101,18 +107,18 @@ export default function ContactForm() {
           />
         </div>
         <div className="flex-1 flex flex-col">
-          <div className="mb-3 flex-grow">
-            <label htmlFor="email" className="text-xl text-emerald-900">
+          <div className="mb-3 grow">
+            <label htmlFor="email" className={labelClass}>
               Email*
             </label>
             {errors.email && (
-              <span className="float-end text-xs leading-5 text-red-600 transition-all duration-200 ease-in-out">
+              <span className={errorClass}>
                 {errors.email}
               </span>
             )}
           </div>
           <input
-            className="w-full h-10 text-xl box-border border border-stone-200 rounded-lg p-2 outline-emerald-500 mb-5 transition-colors focus:border-emerald-500"
+            className={`${fieldClass} h-10`}
             id="email"
             type="email"
             name="email"
@@ -125,17 +131,17 @@ export default function ContactForm() {
       </div>
 
       <div className="mb-3">
-        <label htmlFor="message" className="text-xl text-emerald-900">
+        <label htmlFor="message" className={labelClass}>
           Message*
         </label>
         {errors.message && (
-          <span className="float-end text-xs leading-5 text-red-600 transition-all duration-200 ease-in-out">
+          <span className={errorClass}>
             {errors.message}
           </span>
         )}
       </div>
       <textarea
-        className="w-full text-xl box-border border border-stone-200 rounded-lg p-2 outline-emerald-500 mb-5 transition-colors focus:border-emerald-500"
+        className={fieldClass}
         id="message"
         name="message"
         rows={5}

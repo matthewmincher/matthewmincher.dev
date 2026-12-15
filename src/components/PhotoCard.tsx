@@ -28,7 +28,7 @@ export default function PhotoCard({ images, title, date, link }: Props) {
 
   return (
     <div className="group block">
-      <div className="relative aspect-square overflow-hidden rounded-xl bg-gray-100">
+      <div className="relative aspect-square overflow-hidden rounded-xl bg-stone-100">
         <div ref={emblaRef} className="h-full overflow-hidden">
           <div className="flex h-full">
             {images.map((src, i) => (
@@ -60,7 +60,7 @@ export default function PhotoCard({ images, title, date, link }: Props) {
                 className={`block w-2 h-2 rounded-full transition-all duration-200 ${
                   i === selectedIndex
                     ? "bg-white scale-100"
-                    : "bg-white/50 scale-[0.85]"
+                    : "bg-white/50 scale-85"
                 }`}
               />
             ))}
@@ -69,11 +69,11 @@ export default function PhotoCard({ images, title, date, link }: Props) {
       </div>
       <a href={link} target="_blank" rel="noreferrer" className="block mt-3">
         {title && (
-          <p className="text-gray-700 text-sm leading-snug line-clamp-2">
+          <p className="text-stone-700 text-sm leading-snug line-clamp-2">
             {title}
           </p>
         )}
-        <p className="text-gray-400 text-sm mt-1">{date}</p>
+        <p className="text-stone-400 text-sm mt-1">{date}</p>
       </a>
     </div>
   );

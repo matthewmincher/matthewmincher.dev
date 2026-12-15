@@ -17,18 +17,18 @@ const recentTracks = await getRecentTracks(10);
 ---
 
 <Layout pageTitle="Home" footerOverlap>
-  <div class="w-[120px] h-[120px] bg-gray-400 mt-16 mx-auto overflow-hidden rounded-3xl ring-4 ring-emerald-500/20 ring-offset-4 ring-offset-white">
+  <div class="w-30 h-30 bg-stone-400 mt-16 mx-auto overflow-hidden rounded-3xl ring-4 ring-emerald-500/20 ring-offset-4 ring-offset-white">
     <Image src={meImage} width={120} height={120} quality={100} alt="Matthew Mincher" />
   </div>
   <h1 class="font-display text-emerald-500 text-center text-5xl md:text-6xl my-2 font-bold">Matthew Mincher</h1>
-  <div class="text-center text-gray-500 tracking-wide text-lg font-light">Full Stack Developer.</div>
+  <div class="text-center text-stone-500 tracking-wide text-lg font-light">Full Stack Developer.</div>
 
   <div class="md:hidden mt-8 bg-emerald-950 overflow-hidden aspect-video">
     <Image src={mapImage} width={488} height={310} quality={100} alt="Based in Chester, UK" class="w-full h-full object-cover" />
   </div>
 
   <div class="mt-16 mb-10 px-5">
-    <div class="w-full mx-auto max-w-screen-xl">
+    <div class="w-full mx-auto max-w-7xl">
       <h2 class="font-display text-emerald-500 opacity-80 text-4xl mb-8 font-bold">Recent photos</h2>
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5">
         {recentPhotos.map((post) => (
@@ -45,7 +45,7 @@ const recentTracks = await getRecentTracks(10);
   </div>
 
   <div class="mt-16 mb-10 px-5">
-    <div class="w-full mx-auto max-w-screen-xl">
+    <div class="w-full mx-auto max-w-7xl">
       <h2 class="font-display text-emerald-500 opacity-80 text-4xl mb-8 font-bold">Currently reading</h2>
       <div class="grid grid-cols-4 gap-3 md:gap-5">
         {books.map((book) => (
@@ -55,7 +55,7 @@ const recentTracks = await getRecentTracks(10);
             rel="noreferrer"
             class="group block"
           >
-            <div class="relative aspect-[2/3] overflow-hidden rounded-xl bg-gray-100">
+            <div class="relative aspect-2/3 overflow-hidden rounded-xl bg-stone-100">
               {book.coverUrl && (
                 <Image
                   src={book.coverUrl}
@@ -70,14 +70,14 @@ const recentTracks = await getRecentTracks(10);
               </div>
             </div>
             <div class="mt-2 md:mt-3">
-              <p class="text-gray-700 text-xs md:text-sm font-medium leading-snug line-clamp-2">{book.title}</p>
-              <p class="text-gray-400 text-xs md:text-sm mt-0.5 md:mt-1">{book.author}</p>
+              <p class="text-stone-700 text-xs md:text-sm font-medium leading-snug line-clamp-2">{book.title}</p>
+              <p class="text-stone-400 text-xs md:text-sm mt-0.5 md:mt-1">{book.author}</p>
               {book.rating && (
                 <div class="flex gap-0.5 mt-0.5 md:mt-1">
                   {Array.from({ length: 5 }, (_, i) => (
                     <Icon
                       name="fa6-solid:star"
-                      class={`w-2.5 h-2.5 md:w-3.5 md:h-3.5 ${i < book.rating! ? "text-amber-400" : "text-gray-200"}`}
+                      class={`w-2.5 h-2.5 md:w-3.5 md:h-3.5 ${i < book.rating! ? "text-amber-400" : "text-stone-200"}`}
                     />
                   ))}
                 </div>
@@ -91,7 +91,7 @@ const recentTracks = await getRecentTracks(10);
 
   {recentTracks.length > 0 && (
     <div class="mt-16 mb-10 px-5">
-      <div class="w-full mx-auto max-w-screen-xl">
+      <div class="w-full mx-auto max-w-7xl">
         <h2 class="font-display text-emerald-500 opacity-80 text-4xl mb-8 font-bold">Recent listens</h2>
         <RecentListens client:load initialTracks={recentTracks} />
       </div>
@@ -99,11 +99,11 @@ const recentTracks = await getRecentTracks(10);
   )}
 
   <div class="bg-emerald-950 mt-16 py-8 lg:pb-22 px-5">
-    <div class="w-full mx-auto max-w-screen-xl">
+    <div class="w-full mx-auto max-w-7xl">
       <div class="relative md:pt-0">
         <h2 class="font-display text-emerald-500 opacity-80 text-4xl mb-8 font-bold">Around the web</h2>
 
-        <div class="hidden md:block md:absolute md:right-0 md:top-0 md:max-w-xs lg:max-w-none lg:-right-14 lg:top-auto lg:-bottom-14 bg-white rounded-xl overflow-hidden border-1 border-stone-100">
+        <div class="hidden md:block md:absolute md:right-0 md:top-0 md:max-w-xs lg:max-w-none lg:-right-14 lg:top-auto lg:-bottom-14 bg-white rounded-xl overflow-hidden border border-stone-100">
           <Image src={mapImage} width={488} height={310} quality={100} alt="Based in Chester, UK" />
         </div>
 
