@@ -28,7 +28,6 @@ const mimeTypes = {
 
 const printStyles = `
   html { font-size: 80%; }
-  .afterPageBreak { padding-top: 40px; }
 `;
 
 function startServer() {

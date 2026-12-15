@@ -9,7 +9,7 @@ import pdfIcon from "../../images/icon_pdf.svg";
 
 <Layout pageTitle="CV - Backend">
   <SubNavbar items={focusLinks} />
-  <div class="w-full max-w-7xl mx-auto print:px-4 px-5">
+  <div class="w-full max-w-7xl mx-auto print:px-0 px-5">
     <div class="float-end mr-7 text-sm group print:hidden">
       <a
         href="https://assets.matthewmincher.dev/matthewmincher-cv-backend.pdf"
@@ -32,17 +32,19 @@ import pdfIcon from "../../images/icon_pdf.svg";
     <h1 class="font-display print:font-sans text-[2em] mt-[0.67em] mb-0">
       Matthew Mincher
     </h1>
-    <div class="mt-1">www.matthewmincher.dev</div>
-    <div class="mt-1">
-      <Obfuscate
-        email="matthew@mincher.org"
-        class="border-b-2 border-stone-300 border-dashed hover:border-emerald-500 hover:text-emerald-500"
-      />
+    <div class="print:mt-1 print:flex print:flex-wrap print:gap-x-6">
+      <div class="mt-1 print:mt-0">www.matthewmincher.dev</div>
+      <div class="mt-1 print:mt-0">
+        <Obfuscate
+          email="matthew@mincher.org"
+          class="border-b-2 border-stone-300 border-dashed hover:border-emerald-500 hover:text-emerald-500 print:border-0"
+        />
+      </div>
+      <div class="hidden print:block mt-1 print:mt-0">
+        <Obfuscate tel="07791771866" />
+      </div>
+      <div class="mt-1 print:mt-0">Chester, UK</div>
     </div>
-    <div class="hidden print:block mt-1">
-      <Obfuscate tel="07791771866" />
-    </div>
-    <div class="mt-1">Chester, UK</div>
 
     <h2 class="font-display print:font-sans text-2xl mt-10 print:mt-4 mb-2 font-bold border-t border-stone-200 print:border-0 pt-8 print:pt-0">
       Personal Statement
@@ -53,27 +55,29 @@ import pdfIcon from "../../images/icon_pdf.svg";
       Skills
     </h2>
 
-    <div class="flex flex-wrap">
-      <ul class="min-w-[50%] p-0 m-0 list-disc">
+    <div class="flex flex-wrap print:grid print:grid-cols-[repeat(auto-fit,minmax(10rem,1fr))] print:gap-x-6">
+      <ul class="min-w-[50%] print:min-w-0 p-0 m-0 list-disc">
         <li class="list-none text-lg mb-1">Platform</li>
-        <li class="ml-10">Linux (Ubuntu) server management</li>
-        <li class="ml-10">MySQL (Percona Server) management & optimisation</li>
-        <li class="ml-10">Docker</li>
-        <li class="ml-10">AWS (S3/SES/SQS)</li>
-        <li class="ml-10">Bash scripting</li>
+        <li class="ml-10 print:ml-5">Linux (Ubuntu) server management</li>
+        <li class="ml-10 print:ml-5">
+          MySQL (Percona Server) management & optimisation
+        </li>
+        <li class="ml-10 print:ml-5">Docker</li>
+        <li class="ml-10 print:ml-5">AWS (S3/SES/SQS)</li>
+        <li class="ml-10 print:ml-5">Bash scripting</li>
       </ul>
-      <ul class="min-w-[50%] p-0 m-0 list-disc">
+      <ul class="min-w-[50%] print:min-w-0 p-0 m-0 list-disc">
         <li class="list-none text-lg mb-1">Backend</li>
-        <li class="ml-10">PHP (OO + MVC)</li>
-        <li class="ml-10">MySQL</li>
-        <li class="ml-10">NodeJS</li>
-        <li class="ml-10">Redis</li>
-        <li class="ml-10">Apache Solr</li>
+        <li class="ml-10 print:ml-5">PHP (OO + MVC)</li>
+        <li class="ml-10 print:ml-5">MySQL</li>
+        <li class="ml-10 print:ml-5">NodeJS</li>
+        <li class="ml-10 print:ml-5">Redis</li>
+        <li class="ml-10 print:ml-5">Apache Solr</li>
       </ul>
-      <ul class="min-w-[50%] p-0 m-0 list-disc">
+      <ul class="min-w-[50%] print:min-w-0 p-0 m-0 list-disc">
         <li class="list-none text-lg mb-1">Frontend</li>
-        <li class="ml-10">HTML/CSS</li>
-        <li class="ml-10">Javascript</li>
+        <li class="ml-10 print:ml-5">HTML/CSS</li>
+        <li class="ml-10 print:ml-5">Javascript</li>
       </ul>
     </div>
 
@@ -84,12 +88,12 @@ import pdfIcon from "../../images/icon_pdf.svg";
     <h3 class="text-emerald-900 text-lg font-bold">
       Forge Holiday Group, 2022 - Present
     </h3>
-    <div class="italic">AI Engineering Lead - 2026</div>
-    <div class="italic">Lead Developer - 2022</div>
+    <div class="italic print:break-after-avoid">AI Engineering Lead - 2026</div>
+    <div class="italic print:break-after-avoid">Lead Developer - 2022</div>
 
     <h3 class="text-emerald-900 font-bold mt-4">Code Fanatics, 2011 - 2021</h3>
-    <div class="italic">Technical Director - 2014</div>
-    <div class="italic">Developer - 2011</div>
+    <div class="italic print:break-after-avoid">Technical Director - 2014</div>
+    <div class="italic print:break-after-avoid">Developer - 2011</div>
     <div class="mt-1">
       <p>
         Working as part of a small team to develop multiplayer cross-platform
@@ -101,7 +105,7 @@ import pdfIcon from "../../images/icon_pdf.svg";
       <div class="ml-10 pt-2.5">
         <div class="pb-4">
           <h4 class="text-gangster-paradise">Gangster Paradise App</h4>
-          <div class="text-xs">
+          <div class="text-xs print:break-after-avoid">
             <a
               class="border-b-2 border-stone-300 border-dashed hover:border-emerald-500 hover:text-emerald-500"
               href="https://www.gangsterparadiseapp.com"
@@ -146,7 +150,7 @@ import pdfIcon from "../../images/icon_pdf.svg";
             </p>
           </div>
           <div>
-            <ul class="list-none">
+            <ul class="list-none print:break-inside-avoid">
               {[
                 "PHP",
                 "MySQL",
@@ -169,7 +173,7 @@ import pdfIcon from "../../images/icon_pdf.svg";
               Recent Major Projects for GP
             </h5>
 
-            <div class="border-l-2 border-l-stone-300 mt-2 ml-5 pl-5">
+            <div class="border-l-2 border-l-stone-300 mt-2 ml-5 pl-5 print:break-inside-avoid">
               <div class="text-sm">
                 <strong>"OCs"</strong> (released summer 2020, updated autumn
                 2021)
@@ -182,7 +186,7 @@ import pdfIcon from "../../images/icon_pdf.svg";
               </p>
             </div>
 
-            <div class="border-l-2 border-l-stone-300 mt-2 ml-5 pl-5">
+            <div class="border-l-2 border-l-stone-300 mt-2 ml-5 pl-5 print:break-inside-avoid">
               <div class="text-sm">
                 <strong>Account Deletion</strong> (autumn 2021)
               </div>
@@ -195,7 +199,7 @@ import pdfIcon from "../../images/icon_pdf.svg";
               </p>
             </div>
 
-            <div class="border-l-2 border-l-stone-300 mt-2 ml-5 pl-5">
+            <div class="border-l-2 border-l-stone-300 mt-2 ml-5 pl-5 print:break-inside-avoid">
               <div class="text-sm">
                 <strong>Voided Purchase Management</strong> (early 2020)
               </div>
@@ -209,8 +213,8 @@ import pdfIcon from "../../images/icon_pdf.svg";
           </div>
         </div>
 
-        <h4 class="font-bold afterPageBreak mt-2">XPERMIT&reg;</h4>
-        <div class="text-xs">
+        <h4 class="font-bold mt-2">XPERMIT&reg;</h4>
+        <div class="text-xs print:break-after-avoid">
           <span class="italic">2019 - 2021</span> (DBT Software Ltd)
         </div>
         <div>
@@ -220,7 +224,7 @@ import pdfIcon from "../../images/icon_pdf.svg";
           </p>
         </div>
         <div>
-          <ul class="list-none">
+          <ul class="list-none print:break-inside-avoid">
             {[
               "REST",
               "Client Integration",
@@ -239,7 +243,7 @@ import pdfIcon from "../../images/icon_pdf.svg";
         </div>
 
         <h4 class="font-bold mt-2">Chop Shop</h4>
-        <div class="text-xs">
+        <div class="text-xs print:break-after-avoid">
           <span class="italic">2016 - 2021</span>
         </div>
         <div>
@@ -262,7 +266,7 @@ import pdfIcon from "../../images/icon_pdf.svg";
           </p>
         </div>
         <div>
-          <ul class="list-none">
+          <ul class="list-none print:break-inside-avoid">
             {[
               "PHP",
               "MySQL",
@@ -283,7 +287,7 @@ import pdfIcon from "../../images/icon_pdf.svg";
         </div>
 
         <h4 class="font-bold mt-2">Unreleased Project</h4>
-        <div class="text-xs">
+        <div class="text-xs print:break-after-avoid">
           <span class="italic">2014 - 2016</span>
         </div>
         <div>
@@ -301,7 +305,7 @@ import pdfIcon from "../../images/icon_pdf.svg";
           </p>
         </div>
         <div>
-          <ul class="list-none">
+          <ul class="list-none print:break-inside-avoid">
             {[
               "PHP",
               "MySQL",
@@ -324,7 +328,7 @@ import pdfIcon from "../../images/icon_pdf.svg";
     <h3 class="text-emerald-900 font-bold mt-4">
       Eden Interactive, Sept 2010 - June 2011
     </h3>
-    <div class="italic">PHP/MySQL Developer</div>
+    <div class="italic print:break-after-avoid">PHP/MySQL Developer</div>
     <div>
       <p class="my-4">
         Procedural style PHP with an emphasis on testable and reusable functions
@@ -334,7 +338,7 @@ import pdfIcon from "../../images/icon_pdf.svg";
       </p>
     </div>
     <div>
-      <ul class="list-none">
+      <ul class="list-none print:break-inside-avoid">
         {["PHP", "MySQL", "Linux", "Solr"].map((s) => (
           <li class="border-b-2 border-dotted border-stone-300 mr-4 mb-1 inline-block">
             {s}
@@ -346,7 +350,7 @@ import pdfIcon from "../../images/icon_pdf.svg";
     <h3 class="text-emerald-900 font-bold mt-4">
       Stuart Web Enterprises, Sept 2008 - May 2009
     </h3>
-    <div class="italic">Software Developer</div>
+    <div class="italic print:break-after-avoid">Software Developer</div>
     <div>
       <p class="my-4">
         Part time work on the second version of web game Gangster Paradise. Key
@@ -355,7 +359,7 @@ import pdfIcon from "../../images/icon_pdf.svg";
       </p>
     </div>
     <div>
-      <ul class="list-none">
+      <ul class="list-none print:break-inside-avoid">
         {["PHP", "MySQL", "jQuery", "HTML/CSS", "Game Design"].map((s) => (
           <li class="border-b-2 border-dotted border-stone-300 mr-4 mb-1 inline-block">
             {s}
@@ -383,6 +387,6 @@ import pdfIcon from "../../images/icon_pdf.svg";
     </h3>
     <div>GCSEs 5A* 5A</div>
 
-    <div class="h-10"></div>
+    <div class="h-10 print:hidden"></div>
   </div>
 </Layout>

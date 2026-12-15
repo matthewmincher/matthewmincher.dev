@@ -27,7 +27,7 @@ const { pageTitle } = Astro.props;
     />
   </head>
   <body>
-    <main class="border-t-4 border-emerald-900 box-border min-h-screen flex flex-col">
+    <main class="border-t-4 border-emerald-900 box-border min-h-screen print:min-h-0 flex flex-col">
       <Navbar />
       <div class="grow overflow-hidden">
         <slot />
