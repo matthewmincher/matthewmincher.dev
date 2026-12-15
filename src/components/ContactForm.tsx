@@ -8,10 +8,18 @@ interface FormData {
 }
 
 const fieldClass =
-  "w-full text-xl box-border border border-stone-200 rounded-lg p-2 outline-emerald-500 mb-5 transition-colors focus:border-emerald-500";
-const labelClass = "text-xl text-emerald-900";
-const errorClass =
-  "float-end text-xs leading-5 text-red-600 transition-all duration-200 ease-in-out";
+  "block w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-base text-stone-900 shadow-xs transition-[border-color,box-shadow] outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/15 disabled:bg-stone-50 disabled:text-stone-500 aria-invalid:border-red-500 aria-invalid:focus:ring-red-500/15";
+const labelClass = "mb-1.5 block text-sm font-medium text-stone-700";
+const requiredMarkClass = "ml-0.5 text-emerald-600";
+const errorClass = "mt-1.5 text-sm text-red-600";
+
+// Password managers: these attributes stop 1Password (and LastPass/Bitwarden)
+// treating the name + email pair as a login form.
+const ignorePasswordManagers = {
+  "data-1p-ignore": true,
+  "data-lpignore": "true",
+  "data-bwignore": true,
+} as const;
 
 interface FormErrors {
   [key: string]: string;
@@ -85,68 +93,100 @@ export default function ContactForm() {
 
   return (
     <form
-      className="mt-10 mb-10 rounded-2xl border border-stone-200 bg-stone-100 p-8"
+      className="mt-10 mb-16 max-w-2xl"
       method="post"
       onSubmit={handleSubmit}
+      noValidate
     >
-      <div className="flex gap-x-5 align-bottom">
-        <div className="flex flex-1 flex-col">
-          <div className="mb-3 grow">
-            <label className={labelClass} htmlFor="name">
-              Name
-            </label>
-          </div>
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label className={labelClass} htmlFor="name">
+            Name
+          </label>
           <input
-            className={`${fieldClass} h-10`}
+            className={fieldClass}
             id="name"
             type="text"
             name="name"
+            autoComplete="name"
             value={formData.name}
             onChange={handleInputChange}
             disabled={sending}
+            {...ignorePasswordManagers}
           />
         </div>
-        <div className="flex flex-1 flex-col">
-          <div className="mb-3 grow">
-            <label htmlFor="email" className={labelClass}>
-              Email*
-            </label>
-            {errors.email && <span className={errorClass}>{errors.email}</span>}
-          </div>
+        <div>
+          <label className={labelClass} htmlFor="email">
+            Email
+            <span className={requiredMarkClass} aria-hidden="true">
+              *
+            </span>
+          </label>
           <input
-            className={`${fieldClass} h-10`}
+            className={fieldClass}
             id="email"
             type="email"
             name="email"
             inputMode="email"
+            autoComplete="email"
+            aria-required="true"
+            aria-invalid={errors.email ? true : undefined}
+            aria-describedby={errors.email ? "email-error" : undefined}
             value={formData.email}
             onChange={handleInputChange}
             disabled={sending}
+            {...ignorePasswordManagers}
           />
+          {errors.email && (
+            <p id="email-error" className={errorClass}>
+              {errors.email}
+            </p>
+          )}
         </div>
       </div>
 
-      <div className="mb-3">
+      <div className="mt-5">
         <label htmlFor="message" className={labelClass}>
-          Message*
+          Message
+          <span className={requiredMarkClass} aria-hidden="true">
+            *
+          </span>
         </label>
-        {errors.message && <span className={errorClass}>{errors.message}</span>}
+        <textarea
+          className={`${fieldClass} min-h-40 resize-y`}
+          id="message"
+          name="message"
+          rows={6}
+          autoComplete="off"
+          aria-required="true"
+          aria-invalid={errors.message ? true : undefined}
+          aria-describedby={errors.message ? "message-error" : undefined}
+          value={formData.message}
+          onChange={handleInputChange}
+          disabled={sending}
+          {...ignorePasswordManagers}
+        />
+        {errors.message && (
+          <p id="message-error" className={errorClass}>
+            {errors.message}
+          </p>
+        )}
       </div>
-      <textarea
-        className={fieldClass}
-        id="message"
-        name="message"
-        rows={5}
-        value={formData.message}
-        onChange={handleInputChange}
-        disabled={sending}
-      />
-      <input
-        className="mx-auto mb-2 block h-12 w-[30%] min-w-20 cursor-pointer rounded-xl border-2 border-emerald-900 text-xl transition-all duration-200 ease-in-out hover:border-emerald-500 hover:bg-emerald-500 hover:text-stone-100 disabled:cursor-wait disabled:border-emerald-500 disabled:bg-emerald-500 disabled:text-stone-100"
+
+      <button
         type="submit"
-        value="Send"
         disabled={sending}
-      />
+        aria-busy={sending}
+        className="mt-6 inline-flex items-center gap-2 rounded-full bg-emerald-900 px-7 py-3 font-bold text-stone-100 transition-colors hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 disabled:cursor-wait disabled:bg-emerald-700"
+      >
+        Send
+        {sending && (
+          <span
+            className="size-4 animate-spin rounded-full border-2 border-stone-100 border-t-transparent"
+            aria-hidden="true"
+          />
+        )}
+      </button>
     </form>
   );
 }
