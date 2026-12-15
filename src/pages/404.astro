@@ -1,7 +1,17 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import PageHeading from "../components/site/PageHeading.astro";
 ---
 
 <Layout pageTitle="Page Not Found">
-  <p class="text-lg text-center text-emerald-900 font-bold mt-20">Page not found 🪏</p>
+  <div class="page-container pt-20 pb-24">
+    <PageHeading title="Page not found" />
+    <ul class="m-0 mt-8 flex flex-col gap-1.5 pl-5">
+      <li><a href="/">Home</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="/projects/">Projects</a></li>
+      <li><a href="/cv/">CV</a></li>
+      <li><a href="/contact/">Contact</a></li>
+    </ul>
+  </div>
 </Layout>

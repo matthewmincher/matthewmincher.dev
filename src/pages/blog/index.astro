@@ -1,6 +1,8 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import PageHeading from "../../components/site/PageHeading.astro";
 import { getCollection } from "astro:content";
+import { formatDate } from "../../utils/dates";
 
 const posts = (await getCollection("blog")).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime(),
@@ -8,31 +10,25 @@ const posts = (await getCollection("blog")).sort(
 ---
 
 <Layout pageTitle="Blog">
-  <div class="w-full mx-auto max-w-screen-xl px-5 py-10">
-    <h1 class="font-display text-emerald-500 text-4xl font-bold mb-10">Blog</h1>
+  <div class="page-container pt-14 pb-18">
+    <PageHeading title="Blog" />
 
     {posts.length === 0 ? (
-      <p class="text-gray-500">No posts yet. Check back soon.</p>
+      <p class="m-0 mt-12 text-ink-secondary">No posts yet. Check back soon.</p>
     ) : (
-      <ul class="divide-y divide-stone-200">
+      <ol class="m-0 mt-12 list-none border-t border-rule p-0">
         {posts.map((post) => (
-          <li class="py-8 first:pt-0">
-            <a href={`/blog/${post.id}/`} class="group block">
-              <time class="text-xs text-gray-400 font-medium tracking-wider uppercase" datetime={post.data.date.toISOString()}>
-                {post.data.date.toLocaleDateString("en-GB", {
-                  year: "numeric",
-                  month: "long",
-                  day: "numeric",
-                })}
-              </time>
-              <h2 class="font-display text-2xl font-bold text-emerald-900 group-hover:text-emerald-500 transition-colors duration-200 mt-1">
-                {post.data.title}
-              </h2>
-              <p class="text-gray-600 mt-2 leading-relaxed">{post.data.description}</p>
-            </a>
+          <li class="flex flex-wrap gap-x-12 gap-y-2 border-b border-rule py-8">
+            <time class="flex-[0_0_160px] text-ink-muted" datetime={post.data.date.toISOString()}>
+              {formatDate(post.data.date)}
+            </time>
+            <div class="max-w-[680px] min-w-0 flex-[1_1_480px]">
+              <h2 class="m-0 text-h2"><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2>
+              <p class="m-0 mt-2.5 text-ink-secondary">{post.data.description}</p>
+            </div>
           </li>
         ))}
-      </ul>
+      </ol>
     )}
   </div>
 </Layout>
