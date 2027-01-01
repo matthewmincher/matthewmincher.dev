@@ -5,6 +5,7 @@
   "assets": {
     "directory": "./dist",
   },
+  "kv_namespaces": [{ "binding": "READING" }],
   "services": [
     { "binding": "TRAINS", "service": "trains-api", "entrypoint": "Website" },
   ],

@@ -1,3 +1,9 @@
+import {
+  parseReadingSummary,
+  parseStoredReading,
+  type StoredReading,
+} from "./data/reading";
+
 declare const caches: CacheStorage & { default: Cache };
 
 interface Env {
@@ -5,6 +11,8 @@ interface Env {
   INFLUXDB_TOKEN: string;
   INFLUXDB_ORG: string;
   TRAINS: Fetcher;
+  READING?: KVNamespace;
+  READING_UPDATE_TOKEN?: string;
 }
 
 const LASTFM_USER = "matthewmincher";
@@ -396,6 +404,73 @@ async function handleLastfm(
   }
 }
 
+const READING_KEY = "latest";
+const READING_MAX_BYTES = 4096;
+
+// Compares hashes, so the time taken says nothing about the token itself.
+async function tokensMatch(given: string, expected: string): Promise<boolean> {
+  const encoder = new TextEncoder();
+  const [a, b] = await Promise.all(
+    [given, expected].map((value) =>
+      crypto.subtle.digest("SHA-256", encoder.encode(value)),
+    ),
+  );
+  const left = new Uint8Array(a);
+  const right = new Uint8Array(b);
+  let difference = 0;
+  for (let i = 0; i < left.length; i++) difference |= left[i] ^ right[i];
+  return difference === 0;
+}
+
+async function handleReading(env: Env): Promise<Response> {
+  const stored = await env.READING?.get(READING_KEY);
+  const reading = stored ? parseStoredReading(JSON.parse(stored)) : null;
+  if (!reading) {
+    return Response.json({ error: "No reading data" }, { status: 404 });
+  }
+  return Response.json(reading, {
+    headers: { "Cache-Control": "public, max-age=0" },
+  });
+}
+
+async function handleReadingUpdate(
+  request: Request,
+  env: Env,
+): Promise<Response> {
+  if (!env.READING || !env.READING_UPDATE_TOKEN) {
+    return Response.json({ error: "Reading not configured" }, { status: 503 });
+  }
+
+  const token = request.headers.get("Authorization")?.replace(/^Bearer /, "");
+  if (!token || !(await tokensMatch(token, env.READING_UPDATE_TOKEN))) {
+    return Response.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  const body = await request.text();
+  if (body.length > READING_MAX_BYTES) {
+    return Response.json({ error: "Too large" }, { status: 413 });
+  }
+
+  let value: unknown;
+  try {
+    value = JSON.parse(body);
+  } catch {
+    return Response.json({ error: "Invalid JSON" }, { status: 400 });
+  }
+
+  const summary = parseReadingSummary(value);
+  if (!summary) {
+    return Response.json({ error: "Invalid reading data" }, { status: 400 });
+  }
+
+  const stored: StoredReading = {
+    ...summary,
+    updatedAt: new Date().toISOString(),
+  };
+  await env.READING.put(READING_KEY, JSON.stringify(stored));
+  return Response.json(stored);
+}
+
 export default {
   async fetch(
     request: Request,
@@ -418,6 +493,14 @@ export default {
 
     if (pathname === "/api/trains" && request.method === "GET") {
       return env.TRAINS.fetch(request);
+    }
+
+    if (pathname === "/api/reading" && request.method === "GET") {
+      return handleReading(env);
+    }
+
+    if (pathname === "/api/reading" && request.method === "PUT") {
+      return handleReadingUpdate(request, env);
     }
 
     return new Response("Not Found", { status: 404 });
