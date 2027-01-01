@@ -12,11 +12,17 @@ function formatMinutes(minutes: number): string {
   return rest === 0 ? `${hours}h` : `${hours}h ${rest}m`;
 }
 
-function weekday(date: string): string {
-  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", {
-    weekday: "long",
+// For example "Thu 21st".
+function formatDay(date: string): string {
+  const day = new Date(`${date}T00:00:00Z`);
+  const weekday = day.toLocaleDateString("en-GB", {
+    weekday: "short",
     timeZone: "UTC",
   });
+  const number = day.getUTCDate();
+  const isTeen = number >= 11 && number <= 13;
+  const suffix = (!isTeen && ["th", "st", "nd", "rd"][number % 10]) || "th";
+  return `${weekday} ${number}${suffix}`;
 }
 
 export default function ReadingStreak({ reading }: Props) {
@@ -92,7 +98,7 @@ export default function ReadingStreak({ reading }: Props) {
         <ul className="mt-1.5 space-y-0.5 text-stone-300">
           {reading.days.map((day) => (
             <li key={day.date} className="flex justify-between">
-              <span>{weekday(day.date)}</span>{" "}
+              <span>{formatDay(day.date)}</span>{" "}
               <span>{formatMinutes(day.minutes)}</span>
             </li>
           ))}
