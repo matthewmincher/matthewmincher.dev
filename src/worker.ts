@@ -1,7 +1,7 @@
 import {
   parseReadingSummary,
-  parseStoredReading,
-  type StoredReading,
+  READING_FILE,
+  toStoredReading,
 } from "./data/reading";
 
 declare const caches: CacheStorage & { default: Cache };
@@ -11,7 +11,7 @@ interface Env {
   INFLUXDB_TOKEN: string;
   INFLUXDB_ORG: string;
   TRAINS: Fetcher;
-  READING?: KVNamespace;
+  ASSETS_BUCKET?: R2Bucket;
   READING_UPDATE_TOKEN?: string;
 }
 
@@ -404,7 +404,6 @@ async function handleLastfm(
   }
 }
 
-const READING_KEY = "latest";
 const READING_MAX_BYTES = 4096;
 
 // Compares hashes, so the time taken says nothing about the token itself.
@@ -422,22 +421,11 @@ async function tokensMatch(given: string, expected: string): Promise<boolean> {
   return difference === 0;
 }
 
-async function handleReading(env: Env): Promise<Response> {
-  const stored = await env.READING?.get(READING_KEY);
-  const reading = stored ? parseStoredReading(JSON.parse(stored)) : null;
-  if (!reading) {
-    return Response.json({ error: "No reading data" }, { status: 404 });
-  }
-  return Response.json(reading, {
-    headers: { "Cache-Control": "public, max-age=0" },
-  });
-}
-
 async function handleReadingUpdate(
   request: Request,
   env: Env,
 ): Promise<Response> {
-  if (!env.READING || !env.READING_UPDATE_TOKEN) {
+  if (!env.ASSETS_BUCKET || !env.READING_UPDATE_TOKEN) {
     return Response.json({ error: "Reading not configured" }, { status: 503 });
   }
 
@@ -463,11 +451,13 @@ async function handleReadingUpdate(
     return Response.json({ error: "Invalid reading data" }, { status: 400 });
   }
 
-  const stored: StoredReading = {
-    ...summary,
-    updatedAt: new Date().toISOString(),
-  };
-  await env.READING.put(READING_KEY, JSON.stringify(stored));
+  const stored = toStoredReading(summary, new Date().toISOString());
+  await env.ASSETS_BUCKET.put(READING_FILE, JSON.stringify(stored), {
+    httpMetadata: {
+      contentType: "application/json",
+      cacheControl: "no-cache",
+    },
+  });
   return Response.json(stored);
 }
 
@@ -493,10 +483,6 @@ export default {
 
     if (pathname === "/api/trains" && request.method === "GET") {
       return env.TRAINS.fetch(request);
-    }
-
-    if (pathname === "/api/reading" && request.method === "GET") {
-      return handleReading(env);
     }
 
     if (pathname === "/api/reading" && request.method === "PUT") {

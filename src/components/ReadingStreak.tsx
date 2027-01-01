@@ -1,12 +1,9 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { parseStoredReading, type StoredReading } from "../data/reading";
+import type { StoredReading } from "../data/reading";
 
 interface Props {
-  initialReading: StoredReading | null;
+  reading: StoredReading;
 }
-
-const POLL_MS = 15 * 60 * 1000;
-const STALE_MS = 3 * 24 * 60 * 60 * 1000;
 
 function formatMinutes(minutes: number): string {
   const hours = Math.floor(minutes / 60);
@@ -22,28 +19,10 @@ function weekday(date: string): string {
   });
 }
 
-export default function ReadingStreak({ initialReading }: Props) {
-  const [reading, setReading] = useState(initialReading);
-  // Null until mount: the page is prerendered, so its clock is out of date.
-  const [now, setNow] = useState<number | null>(null);
+export default function ReadingStreak({ reading }: Props) {
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const tooltipId = useId();
-
-  useEffect(() => {
-    const refresh = async () => {
-      setNow(Date.now());
-      try {
-        const res = await fetch("/api/reading");
-        if (!res.ok) return;
-        const latest = parseStoredReading(await res.json());
-        if (latest) setReading(latest);
-      } catch {}
-    };
-    refresh();
-    const timer = setInterval(refresh, POLL_MS);
-    return () => clearInterval(timer);
-  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -60,12 +39,6 @@ export default function ReadingStreak({ initialReading }: Props) {
       document.removeEventListener("keydown", onKeyDown);
     };
   }, [open]);
-
-  if (!reading) return null;
-  // The data comes from a Mac that may be off, so hide it once it's too old.
-  if (now !== null && now - Date.parse(reading.updatedAt) > STALE_MS) {
-    return null;
-  }
 
   const longest = Math.max(...reading.days.map((day) => day.minutes), 1);
 

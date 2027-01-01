@@ -12,12 +12,17 @@ export interface StoredReading extends ReadingSummary {
   updatedAt: string;
 }
 
-const READING_URL = "https://www.matthewmincher.dev/api/reading";
-// Uploads carry up to a month, so one upload fills any days missed while the
-// Mac was off. Only the last week is ever shown or returned publicly.
+// Written by the upload endpoint in worker.ts and read when the site builds.
+export const READING_FILE = "reading.json";
+const READING_URL = `https://assets.matthewmincher.dev/${READING_FILE}`;
+
+// Uploads can carry up to a month, but only the last week is kept, because the
+// file is public.
 const SHOWN_DAYS = 7;
 const MAX_DAYS = 31;
 const DAY_MS = 24 * 60 * 60 * 1000;
+// The data comes from a Mac that may be off, so hide it once it is too old.
+const STALE_MS = 3 * DAY_MS;
 
 // Returns a clean copy, or null if anything about the value looks wrong. Only
 // known fields are kept, so nothing else can end up on a public endpoint.
@@ -52,12 +57,10 @@ export function parseReadingSummary(value: unknown): ReadingSummary | null {
   return { streak: streak!, days: clean };
 }
 
-// Reads stored or fetched data, trimmed to the days that are shown.
-export function parseStoredReading(value: unknown): StoredReading | null {
-  const summary = parseReadingSummary(value);
-  const updatedAt = (value as Partial<StoredReading> | null)?.updatedAt;
-  if (!summary || typeof updatedAt !== "string") return null;
-  if (Number.isNaN(Date.parse(updatedAt))) return null;
+export function toStoredReading(
+  summary: ReadingSummary,
+  updatedAt: string,
+): StoredReading {
   return {
     streak: summary.streak,
     days: summary.days.slice(-SHOWN_DAYS),
@@ -85,7 +88,11 @@ export async function getReading(): Promise<StoredReading | null> {
   try {
     const response = await fetch(READING_URL);
     if (!response.ok) return null;
-    return parseStoredReading(await response.json());
+    const data = await response.json();
+    const summary = parseReadingSummary(data);
+    const age = Date.now() - Date.parse(data?.updatedAt);
+    if (!summary || !(age < STALE_MS)) return null;
+    return toStoredReading(summary, data.updatedAt);
   } catch {
     return null;
   }

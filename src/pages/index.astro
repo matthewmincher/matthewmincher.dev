@@ -123,7 +123,7 @@ const recentTracks = await getRecentTracks(10);
           </a>
         ))}
       </div>
-      <ReadingStreak client:idle initialReading={reading} />
+      {reading && <ReadingStreak client:idle reading={reading} />}
       <SeeMoreLink
         href="https://bookwyrm.social/user/matthewmincher"
         service="BookWyrm"

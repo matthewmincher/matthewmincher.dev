@@ -5,7 +5,9 @@
   "assets": {
     "directory": "./dist",
   },
-  "kv_namespaces": [{ "binding": "READING" }],
+  "r2_buckets": [
+    { "binding": "ASSETS_BUCKET", "bucket_name": "matthewmincher-assets" },
+  ],
   "services": [
     { "binding": "TRAINS", "service": "trains-api", "entrypoint": "Website" },
   ],
